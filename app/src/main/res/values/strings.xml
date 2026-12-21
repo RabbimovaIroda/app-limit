@@ -1,7 +1,10 @@
 <resources>
-    <string name="app_name">My Application</string>
+    <string name="app_name">App limit</string>
     <string name="no_limit">Limit yo\'q</string>
     <string name="limit_minutes">%1$d daqiqa</string>
     <string name="daily_limit">Kunlik limit: %1$d daqiqa</string>
+    <string name="used_today">Bugun: %1$d daqiqa · %2$s</string>
+    <string name="permission_text">Ilovalar bugun qancha ishlatilganini ko\'rish uchun ruxsat kerak. Ochilgan ro\'yxatdan \"%1$s\" ilovasini topib, ruxsatni yoqing.</string>
+    <string name="permission_button">Ruxsat berish</string>
     <string name="cancel">Bekor qilish</string>
 </resources>

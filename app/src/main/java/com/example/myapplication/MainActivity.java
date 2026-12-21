@@ -5,7 +5,9 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -22,6 +24,7 @@ import java.text.Collator;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -32,6 +35,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int[] LIMIT_CHOICES = {LimitStore.NO_LIMIT, 30, 60, 120};
 
     private LimitStore limitStore;
+    private UsageReader usageReader;
     private AppListAdapter adapter;
 
     // Og'ir ishni ekranni qotirmasdan bajaradigan fon oqimi.
@@ -50,6 +54,12 @@ public class MainActivity extends AppCompatActivity {
         });
 
         limitStore = new LimitStore(this);
+        usageReader = new UsageReader(this);
+
+        TextView permissionText = findViewById(R.id.permissionText);
+        permissionText.setText(getString(R.string.permission_text, getString(R.string.app_name)));
+        findViewById(R.id.permissionButton).setOnClickListener(v ->
+                startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
 
         RecyclerView appList = findViewById(R.id.appList);
         View progress = findViewById(R.id.progress);
@@ -63,6 +73,20 @@ public class MainActivity extends AppCompatActivity {
                 adapter = new AppListAdapter(apps, limitStore, this::showLimitDialog);
                 appList.setAdapter(adapter);
             });
+        });
+    }
+
+    // Ekranga har qaytganda (masalan, Sozlamalardan) ishlaydi.
+    @Override
+    protected void onResume() {
+        super.onResume();
+        boolean allowed = usageReader.hasPermission();
+        findViewById(R.id.permissionPanel).setVisibility(allowed ? View.GONE : View.VISIBLE);
+
+        // Fon oqimi bitta, shuning uchun bu ish ilovalar ro'yxati yuklangandan keyin bajariladi.
+        executor.execute(() -> {
+            Map<String, Long> usage = allowed ? usageReader.readToday() : null;
+            runOnUiThread(() -> adapter.setUsage(usage));
         });
     }
 

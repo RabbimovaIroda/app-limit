@@ -1,5 +1,6 @@
 package com.example.myapplication;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 /** Ilovalar ro'yxatini ekrandagi qatorlarga aylantiradi. */
 public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewHolder> {
@@ -22,11 +25,19 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
     private final List<AppInfo> apps;
     private final LimitStore limitStore;
     private final OnAppClickListener listener;
+    // Ilovalarning bugungi vaqti. Ruxsat berilmagan bo'lsa null.
+    private Map<String, Long> usage;
 
     AppListAdapter(List<AppInfo> apps, LimitStore limitStore, OnAppClickListener listener) {
         this.apps = apps;
         this.limitStore = limitStore;
         this.listener = listener;
+    }
+
+    /** Yangi hisobni qabul qilib, ro'yxatni qayta chizadi. */
+    void setUsage(Map<String, Long> usage) {
+        this.usage = usage;
+        notifyItemRangeChanged(0, apps.size());
     }
 
     // Yangi bo'sh qator yaratadi.
@@ -45,15 +56,23 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
         holder.name.setText(app.name);
         holder.icon.setImageDrawable(app.icon);
 
-        int limit = limitStore.getLimit(app.packageName);
-        if (limit == LimitStore.NO_LIMIT) {
-            holder.limit.setText(R.string.no_limit);
-        } else {
-            holder.limit.setText(
-                    holder.itemView.getContext().getString(R.string.daily_limit, limit));
-        }
+        holder.limit.setText(describe(holder.itemView.getContext(), app.packageName));
 
         holder.itemView.setOnClickListener(v -> listener.onAppClick(app, position));
+    }
+
+    /** Nom ostidagi matn: bugungi vaqt va limit. */
+    private String describe(Context context, String packageName) {
+        int limit = limitStore.getLimit(packageName);
+        String limitText = limit == LimitStore.NO_LIMIT
+                ? context.getString(R.string.no_limit)
+                : context.getString(R.string.daily_limit, limit);
+        if (usage == null) {
+            return limitText;
+        }
+        Long millis = usage.get(packageName);
+        long minutes = millis == null ? 0 : TimeUnit.MILLISECONDS.toMinutes(millis);
+        return context.getString(R.string.used_today, minutes, limitText);
     }
 
     @Override
