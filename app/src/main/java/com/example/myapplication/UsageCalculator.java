@@ -54,9 +54,15 @@ class UsageCalculator {
     }
 
     /** Hisobni yakunlaydi: hali ochiq ilovalarga hozirgacha bo'lgan vaqt qo'shiladi. */
-    Map<String, Long> finish(long now) {
+    DayUsage finish(long now) {
+        Set<String> openApps = new HashSet<>();
+        for (Map.Entry<String, Set<String>> entry : openScreens.entrySet()) {
+            if (!entry.getValue().isEmpty()) {
+                openApps.add(entry.getKey());
+            }
+        }
         onAllClosed(now);
-        return totals;
+        return new DayUsage(totals, openApps);
     }
 
     private void addTime(String packageName, long closedAt) {

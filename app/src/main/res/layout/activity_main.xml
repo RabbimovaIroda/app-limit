@@ -7,7 +7,7 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- Faqat Usage Access ruxsati yo'q bo'lsa ko'rinadi -->
+    <!-- Faqat kerakli ruxsat yo'q bo'lsa ko'rinadi -->
     <LinearLayout
         android:id="@+id/permissionPanel"
         android:layout_width="match_parent"

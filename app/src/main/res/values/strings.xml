@@ -5,6 +5,11 @@
     <string name="daily_limit">Kunlik limit: %1$d daqiqa</string>
     <string name="used_today">Bugun: %1$d daqiqa · %2$s</string>
     <string name="permission_text">Ilovalar bugun qancha ishlatilganini ko\'rish uchun ruxsat kerak. Ochilgan ro\'yxatdan \"%1$s\" ilovasini topib, ruxsatni yoqing.</string>
+    <string name="accessibility_text">Limit tugaganda ilovani to\'sish uchun Accessibility ruxsati kerak. Ochilgan sahifadan \"%1$s\" ilovasini topib yoqing.</string>
+    <string name="service_description">Limiti tugagan ilova ochilganda uni to\'sadi. Ekrandagi matnlarni o\'qimaydi.</string>
+    <string name="block_title">Bugungi limit tugadi</string>
+    <string name="block_message">%1$s uchun kunlik limit: %2$d daqiqa. Ertaga yana ochishingiz mumkin.</string>
+    <string name="block_button">Bosh ekranga qaytish</string>
     <string name="permission_button">Ruxsat berish</string>
     <string name="cancel">Bekor qilish</string>
 </resources>

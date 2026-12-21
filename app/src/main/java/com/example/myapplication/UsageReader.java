@@ -7,8 +7,7 @@ import android.content.Context;
 import android.os.Process;
 
 import java.util.Calendar;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Collections;
 import java.util.concurrent.TimeUnit;
 
 /** Ilovalar bugun qancha ishlatilganini tizimdan o'qiydi. */
@@ -32,14 +31,14 @@ public class UsageReader {
         return mode == AppOpsManager.MODE_ALLOWED;
     }
 
-    /** Har bir ilovaning (packageName) bugungi vaqtini millisekundda qaytaradi. */
-    Map<String, Long> readToday() {
+    /** Ilovalarning bugungi vaqtini va hozir ochiq turganlarini qaytaradi. */
+    DayUsage readToday() {
         long now = System.currentTimeMillis();
         long dayStart = startOfDay(now);
         UsageStatsManager manager = context.getSystemService(UsageStatsManager.class);
         UsageEvents events = manager.queryEvents(dayStart - LOOK_BACK, now);
         if (events == null) { // Masalan, telefon hali qulfdan ochilmagan.
-            return new HashMap<>();
+            return new DayUsage(Collections.emptyMap(), Collections.emptySet());
         }
 
         UsageCalculator calculator = new UsageCalculator(dayStart);

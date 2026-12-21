@@ -3,7 +3,6 @@ package com.example.myapplication;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.content.res.Configuration;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
@@ -14,7 +13,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -24,7 +22,6 @@ import java.text.Collator;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -46,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
-        updateSystemBarIcons();
+        SystemBars.updateIcons(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -55,11 +52,6 @@ public class MainActivity extends AppCompatActivity {
 
         limitStore = new LimitStore(this);
         usageReader = new UsageReader(this);
-
-        TextView permissionText = findViewById(R.id.permissionText);
-        permissionText.setText(getString(R.string.permission_text, getString(R.string.app_name)));
-        findViewById(R.id.permissionButton).setOnClickListener(v ->
-                startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
 
         RecyclerView appList = findViewById(R.id.appList);
         View progress = findViewById(R.id.progress);
@@ -81,13 +73,32 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         boolean allowed = usageReader.hasPermission();
-        findViewById(R.id.permissionPanel).setVisibility(allowed ? View.GONE : View.VISIBLE);
+        updatePermissionPanel(allowed);
 
         // Fon oqimi bitta, shuning uchun bu ish ilovalar ro'yxati yuklangandan keyin bajariladi.
         executor.execute(() -> {
-            Map<String, Long> usage = allowed ? usageReader.readToday() : null;
+            DayUsage usage = allowed ? usageReader.readToday() : null;
             runOnUiThread(() -> adapter.setUsage(usage));
         });
+    }
+
+    /** Yetishmayotgan birinchi ruxsatni so'raydi. Hammasi yoqilgan bo'lsa, panelni yashiradi. */
+    private void updatePermissionPanel(boolean usageAllowed) {
+        View panel = findViewById(R.id.permissionPanel);
+        if (usageAllowed && BlockerService.isEnabled(this)) {
+            panel.setVisibility(View.GONE);
+            return;
+        }
+        int text = usageAllowed ? R.string.accessibility_text : R.string.permission_text;
+        String settingsPage = usageAllowed
+                ? Settings.ACTION_ACCESSIBILITY_SETTINGS
+                : Settings.ACTION_USAGE_ACCESS_SETTINGS;
+
+        TextView permissionText = findViewById(R.id.permissionText);
+        permissionText.setText(getString(text, getString(R.string.app_name)));
+        findViewById(R.id.permissionButton).setOnClickListener(v ->
+                startActivity(new Intent(settingsPage)));
+        panel.setVisibility(View.VISIBLE);
     }
 
     @Override
@@ -122,16 +133,6 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
-    /** Yorug' rejimda soat va batareya belgilarini to'q, tungi rejimda oq qiladi. */
-    private void updateSystemBarIcons() {
-        int nightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        boolean isLight = nightMode != Configuration.UI_MODE_NIGHT_YES;
-        WindowInsetsControllerCompat controller =
-                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        controller.setAppearanceLightStatusBars(isLight);
-        controller.setAppearanceLightNavigationBars(isLight);
-    }
-
     /** Ishga tushirish ikonkasi bor ilovalarni topib, nomi bo'yicha saralaydi. */
     private List<AppInfo> loadApps() {
         PackageManager pm = getPackageManager();
@@ -139,7 +140,8 @@ public class MainActivity extends AppCompatActivity {
         launcherIntent.addCategory(Intent.CATEGORY_LAUNCHER);
 
         List<AppInfo> apps = new ArrayList<>();
-        Set<String> seen = new HashSet<>();
+        // Qo'ng'iroq va Sozlamalarga limit qo'yilmaydi, ro'yxatda ham ko'rsatmaymiz.
+        Set<String> seen = new HashSet<>(EssentialApps.get(this));
         seen.add(getPackageName()); // O'zimizning ilovani ko'rsatmaymiz.
 
         for (ResolveInfo info : pm.queryIntentActivities(launcherIntent, 0)) {

@@ -7,11 +7,11 @@ Telefondagi ilovalarni (masalan, Instagram) kunlik vaqt bilan cheklaydigan shaxs
 - [x] 1. O'rnatilgan ilovalar ro'yxati (nomi va ikonkasi)
 - [x] 2. Ilovaga kunlik limit tanlash: 30, 60 yoki 120 daqiqa
 - [x] 3. Ilova bugun qancha ishlatilganini hisoblash
-- [ ] 4. Limit tugaganda ilovani to'sish
+- [x] 4. Limit tugaganda ilovani to'sish
 - [ ] 5. Limitni oshirish faqat ertasi kundan kuchga kirishi
 - [ ] 6. To'liq sinov
 
-Hozircha limit va bugungi vaqt faqat ko'rsatiladi, ilovalar hali to'silmaydi.
+Limit tugagach, ilova ustida "Bugungi limit tugadi" oynasi chiqadi. Qo'ng'iroq ilovasi va Sozlamalar hech qachon to'silmaydi.
 
 ## Ishga tushirish
 
@@ -22,5 +22,7 @@ Hozircha limit va bugungi vaqt faqat ko'rsatiladi, ilovalar hali to'silmaydi.
 ## Ruxsatlar
 
 **Usage Access**: ilovalar bugun qancha ishlatilganini o'qish uchun. Ilovadagi "Ruxsat berish" tugmasi Sozlamalarni ochadi, ruxsatni o'sha yerda yoqasiz.
+
+**Accessibility**: ilova ochilganini sezib, uni to'sish uchun. Xizmat ekrandagi matnlarni o'qimaydi.
 
 Android 11+ da ilovalar ro'yxatini ko'rish uchun manifestda `<queries>` ishlatilgan.

@@ -5,13 +5,15 @@ import static org.junit.Assert.assertNull;
 
 import org.junit.Test;
 
+import java.util.Collections;
+
 public class UsageCalculatorTest {
 
     private static final long DAY_START = 1000;
     private final UsageCalculator calculator = new UsageCalculator(DAY_START);
 
     private void assertTotal(long expected, String app, long now) {
-        assertEquals(Long.valueOf(expected), calculator.finish(now).get(app));
+        assertEquals(Long.valueOf(expected), calculator.finish(now).totals.get(app));
     }
 
     @Test
@@ -34,7 +36,7 @@ public class UsageCalculatorTest {
     public void ignoresYesterday() {
         calculator.onOpened("a", "Main", 400);
         calculator.onClosed("a", "Main", 900);
-        assertNull(calculator.finish(2000).get("a"));
+        assertNull(calculator.finish(2000).totals.get("a"));
     }
 
     @Test
@@ -58,6 +60,14 @@ public class UsageCalculatorTest {
         calculator.onClosed("a", "Main", 1200);
         calculator.onClosed("a", "Main", 1700);
         assertTotal(100, "a", 2000);
+    }
+
+    @Test
+    public void reportsOnlyAppsThatAreStillOpen() {
+        calculator.onOpened("a", "Main", 1100);
+        calculator.onClosed("a", "Main", 1200);
+        calculator.onOpened("b", "Main", 1200);
+        assertEquals(Collections.singleton("b"), calculator.finish(2000).openApps);
     }
 
     @Test

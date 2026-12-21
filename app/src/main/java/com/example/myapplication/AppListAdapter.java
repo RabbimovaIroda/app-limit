@@ -11,7 +11,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 /** Ilovalar ro'yxatini ekrandagi qatorlarga aylantiradi. */
@@ -26,7 +25,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
     private final LimitStore limitStore;
     private final OnAppClickListener listener;
     // Ilovalarning bugungi vaqti. Ruxsat berilmagan bo'lsa null.
-    private Map<String, Long> usage;
+    private DayUsage usage;
 
     AppListAdapter(List<AppInfo> apps, LimitStore limitStore, OnAppClickListener listener) {
         this.apps = apps;
@@ -35,7 +34,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
     }
 
     /** Yangi hisobni qabul qilib, ro'yxatni qayta chizadi. */
-    void setUsage(Map<String, Long> usage) {
+    void setUsage(DayUsage usage) {
         this.usage = usage;
         notifyItemRangeChanged(0, apps.size());
     }
@@ -70,8 +69,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
         if (usage == null) {
             return limitText;
         }
-        Long millis = usage.get(packageName);
-        long minutes = millis == null ? 0 : TimeUnit.MILLISECONDS.toMinutes(millis);
+        long minutes = TimeUnit.MILLISECONDS.toMinutes(usage.getMillis(packageName));
         return context.getString(R.string.used_today, minutes, limitText);
     }
 
