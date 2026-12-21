@@ -16,6 +16,8 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -25,6 +27,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
+
+    // Tanlash mumkin bo'lgan limitlar, daqiqada.
+    private static final int[] LIMIT_CHOICES = {LimitStore.NO_LIMIT, 30, 60, 120};
+
+    private LimitStore limitStore;
+    private AppListAdapter adapter;
 
     // Og'ir ishni ekranni qotirmasdan bajaradigan fon oqimi.
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -41,6 +49,8 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        limitStore = new LimitStore(this);
+
         RecyclerView appList = findViewById(R.id.appList);
         View progress = findViewById(R.id.progress);
         appList.setLayoutManager(new LinearLayoutManager(this));
@@ -50,7 +60,8 @@ public class MainActivity extends AppCompatActivity {
             // Ekranni faqat asosiy oqimda o'zgartirish mumkin.
             runOnUiThread(() -> {
                 progress.setVisibility(View.GONE);
-                appList.setAdapter(new AppListAdapter(apps));
+                adapter = new AppListAdapter(apps, limitStore, this::showLimitDialog);
+                appList.setAdapter(adapter);
             });
         });
     }
@@ -59,6 +70,32 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         executor.shutdown();
+    }
+
+    /** Bosilgan ilova uchun limit tanlash oynasini ochadi. */
+    private void showLimitDialog(AppInfo app, int position) {
+        int currentLimit = limitStore.getLimit(app.packageName);
+        String[] labels = new String[LIMIT_CHOICES.length];
+        int selected = 0;
+        for (int i = 0; i < LIMIT_CHOICES.length; i++) {
+            int minutes = LIMIT_CHOICES[i];
+            labels[i] = minutes == LimitStore.NO_LIMIT
+                    ? getString(R.string.no_limit)
+                    : getString(R.string.limit_minutes, minutes);
+            if (minutes == currentLimit) {
+                selected = i;
+            }
+        }
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(app.name)
+                .setSingleChoiceItems(labels, selected, (dialog, which) -> {
+                    limitStore.setLimit(app.packageName, LIMIT_CHOICES[which]);
+                    adapter.notifyItemChanged(position); // Faqat shu qatorni yangilaymiz.
+                    dialog.dismiss();
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     /** Yorug' rejimda soat va batareya belgilarini to'q, tungi rejimda oq qiladi. */

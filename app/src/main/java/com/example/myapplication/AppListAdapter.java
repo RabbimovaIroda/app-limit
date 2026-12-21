@@ -14,10 +14,19 @@ import java.util.List;
 /** Ilovalar ro'yxatini ekrandagi qatorlarga aylantiradi. */
 public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewHolder> {
 
-    private final List<AppInfo> apps;
+    /** Qator bosilganda nima qilishni MainActivity shu orqali aytadi. */
+    interface OnAppClickListener {
+        void onAppClick(AppInfo app, int position);
+    }
 
-    AppListAdapter(List<AppInfo> apps) {
+    private final List<AppInfo> apps;
+    private final LimitStore limitStore;
+    private final OnAppClickListener listener;
+
+    AppListAdapter(List<AppInfo> apps, LimitStore limitStore, OnAppClickListener listener) {
         this.apps = apps;
+        this.limitStore = limitStore;
+        this.listener = listener;
     }
 
     // Yangi bo'sh qator yaratadi.
@@ -35,6 +44,16 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
         AppInfo app = apps.get(position);
         holder.name.setText(app.name);
         holder.icon.setImageDrawable(app.icon);
+
+        int limit = limitStore.getLimit(app.packageName);
+        if (limit == LimitStore.NO_LIMIT) {
+            holder.limit.setText(R.string.no_limit);
+        } else {
+            holder.limit.setText(
+                    holder.itemView.getContext().getString(R.string.daily_limit, limit));
+        }
+
+        holder.itemView.setOnClickListener(v -> listener.onAppClick(app, position));
     }
 
     @Override
@@ -42,15 +61,17 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
         return apps.size();
     }
 
-    /** Bitta qatordagi rasm va matnni eslab turadi. */
+    /** Bitta qatordagi rasm va matnlarni eslab turadi. */
     static class AppViewHolder extends RecyclerView.ViewHolder {
         final ImageView icon;
         final TextView name;
+        final TextView limit;
 
         AppViewHolder(@NonNull View row) {
             super(row);
             icon = row.findViewById(R.id.appIcon);
             name = row.findViewById(R.id.appName);
+            limit = row.findViewById(R.id.appLimit);
         }
     }
 }
