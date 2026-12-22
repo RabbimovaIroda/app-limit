@@ -9,7 +9,7 @@ Telefondagi ilovalarni (masalan, Instagram) kunlik vaqt bilan cheklaydigan shaxs
 - [x] 3. Ilova bugun qancha ishlatilganini hisoblash
 - [x] 4. Limit tugaganda ilovani to'sish
 - [x] 5. Limitni oshirish faqat ertasi kundan kuchga kirishi
-- [ ] 6. To'liq sinov
+- [x] 6. Sinov: avtomatik testlar va [haqiqiy telefonda tekshirish ro'yxati](TESTING.md)
 
 Limit tugagach, ilova ustida "Bugungi limit tugadi" oynasi chiqadi. Limitni kamaytirish darhol, oshirish yoki olib tashlash esa ertasi kundan kuchga kiradi. Qo'ng'iroq ilovasi va Sozlamalar hech qachon to'silmaydi.
 
@@ -18,6 +18,12 @@ Limit tugagach, ilova ustida "Bugungi limit tugadi" oynasi chiqadi. Limitni kama
 1. Loyihani Android Studio'da oching.
 2. Emulator yoki telefonni tanlang (Android 7.0 va undan yuqori).
 3. **Run** tugmasini bosing.
+
+## Testlar
+
+- Hisob-kitob: Android Studio'da `app/src/test` papkasini o'ng tugma bilan bosib, **Run Tests**.
+- Limitlar xotirasi (emulator yoki telefon kerak): `app/src/androidTest` papkasini xuddi shunday ishga tushiring.
+- Telefonning o'zini tekshirish: [TESTING.md](TESTING.md).
 
 ## Ruxsatlar
 

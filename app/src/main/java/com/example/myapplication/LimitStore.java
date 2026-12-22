@@ -3,6 +3,8 @@ package com.example.myapplication;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.function.IntSupplier;
+
 /**
  * Har bir ilovaning kunlik limitini telefon xotirasida saqlaydi.
  * Limitni oshirish yoki olib tashlash "kutilayotgan" bo'lib turadi va ertasi kuni kuchga kiradi.
@@ -17,9 +19,18 @@ public class LimitStore {
     private static final String PENDING_DAY = "pendingDay/";
 
     private final SharedPreferences prefs;
+    // Bugungi kunni beradi. Testlarda "ertaga"ni sinash uchun soxta kun beriladi.
+    private final IntSupplier today;
+    private final IntSupplier tomorrow;
 
     LimitStore(Context context) {
-        prefs = context.getSharedPreferences("limits", Context.MODE_PRIVATE);
+        this(context, "limits", LimitRules::today, LimitRules::tomorrow);
+    }
+
+    LimitStore(Context context, String fileName, IntSupplier today, IntSupplier tomorrow) {
+        prefs = context.getSharedPreferences(fileName, Context.MODE_PRIVATE);
+        this.today = today;
+        this.tomorrow = tomorrow;
     }
 
     /** Bugun amal qilayotgan limitni daqiqada qaytaradi, limit bo'lmasa NO_LIMIT. */
@@ -51,7 +62,7 @@ public class LimitStore {
             clearPending(editor, packageName); // Qattiqroq limit eski rejani bekor qiladi.
         } else {
             editor.putInt(PENDING + packageName, minutes);
-            editor.putInt(PENDING_DAY + packageName, LimitRules.tomorrow());
+            editor.putInt(PENDING_DAY + packageName, tomorrow.getAsInt());
         }
         editor.apply();
         return now;
@@ -60,7 +71,7 @@ public class LimitStore {
     /** Kutilayotgan limit kuni kelgan bo'lsa, uni asosiy limitga aylantiradi. */
     private void applyPendingIfDue(String packageName) {
         if (!prefs.contains(PENDING + packageName)
-                || LimitRules.today() < prefs.getInt(PENDING_DAY + packageName, 0)) {
+                || today.getAsInt() < prefs.getInt(PENDING_DAY + packageName, 0)) {
             return;
         }
         SharedPreferences.Editor editor = prefs.edit();
