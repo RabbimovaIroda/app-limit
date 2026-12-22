@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Reliz imzo kaliti paroli: hech qachon GitHub'ga yuklamang
+keystore.properties
+*.jks
+*.keystore

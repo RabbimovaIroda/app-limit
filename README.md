@@ -9,6 +9,10 @@ Telefondagi ilovalarni (masalan, Instagram) kunlik vaqt bilan cheklaydigan shaxs
 
 To'sish ekrani skrinshoti uchun sinov maqsadida vaqtincha 1 daqiqalik limit qo'yilgan. Ilovaning o'zida faqat 30, 60 va 120 daqiqa tanlanadi.
 
+## Yuklab olish
+
+Tayyor APK: [Releases](https://github.com/RabbimovaIroda/app-limit/releases/latest) bo'limidagi `app-limit-1.0.apk`. O'rnatish yo'riqnomasi reliz sahifasida.
+
 ## Imkoniyatlar
 
 - O'rnatilgan ilovalar nomi va ikonkasi bilan, alifbo tartibida ko'rsatiladi.
