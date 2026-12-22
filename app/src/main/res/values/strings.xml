@@ -11,5 +11,9 @@
     <string name="block_message">%1$s uchun kunlik limit: %2$d daqiqa. Ertaga yana ochishingiz mumkin.</string>
     <string name="block_button">Bosh ekranga qaytish</string>
     <string name="permission_button">Ruxsat berish</string>
+    <string name="limit_tomorrow">%1$s, ertadan: %2$s</string>
+    <string name="tomorrow_no_limit">limitsiz</string>
+    <string name="tomorrow_minutes">%1$d daqiqa</string>
+    <string name="limit_saved_tomorrow">Limitni oshirish yoki olib tashlash ertadan kuchga kiradi</string>
     <string name="cancel">Bekor qilish</string>
 </resources>

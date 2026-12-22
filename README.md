@@ -8,10 +8,10 @@ Telefondagi ilovalarni (masalan, Instagram) kunlik vaqt bilan cheklaydigan shaxs
 - [x] 2. Ilovaga kunlik limit tanlash: 30, 60 yoki 120 daqiqa
 - [x] 3. Ilova bugun qancha ishlatilganini hisoblash
 - [x] 4. Limit tugaganda ilovani to'sish
-- [ ] 5. Limitni oshirish faqat ertasi kundan kuchga kirishi
+- [x] 5. Limitni oshirish faqat ertasi kundan kuchga kirishi
 - [ ] 6. To'liq sinov
 
-Limit tugagach, ilova ustida "Bugungi limit tugadi" oynasi chiqadi. Qo'ng'iroq ilovasi va Sozlamalar hech qachon to'silmaydi.
+Limit tugagach, ilova ustida "Bugungi limit tugadi" oynasi chiqadi. Limitni kamaytirish darhol, oshirish yoki olib tashlash esa ertasi kundan kuchga kiradi. Qo'ng'iroq ilovasi va Sozlamalar hech qachon to'silmaydi.
 
 ## Ishga tushirish
 

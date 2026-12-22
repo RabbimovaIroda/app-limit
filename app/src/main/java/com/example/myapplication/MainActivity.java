@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -125,7 +126,10 @@ public class MainActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(app.name)
                 .setSingleChoiceItems(labels, selected, (dialog, which) -> {
-                    limitStore.setLimit(app.packageName, LIMIT_CHOICES[which]);
+                    boolean appliedNow = limitStore.requestLimit(app.packageName, LIMIT_CHOICES[which]);
+                    if (!appliedNow) {
+                        Toast.makeText(this, R.string.limit_saved_tomorrow, Toast.LENGTH_LONG).show();
+                    }
                     adapter.notifyItemChanged(position); // Faqat shu qatorni yangilaymiz.
                     dialog.dismiss();
                 })

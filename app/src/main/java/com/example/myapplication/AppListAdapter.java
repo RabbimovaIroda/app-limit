@@ -66,6 +66,13 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
         String limitText = limit == LimitStore.NO_LIMIT
                 ? context.getString(R.string.no_limit)
                 : context.getString(R.string.daily_limit, limit);
+        if (limitStore.hasPending(packageName)) {
+            int pending = limitStore.getPendingLimit(packageName);
+            String pendingText = pending == LimitStore.NO_LIMIT
+                    ? context.getString(R.string.tomorrow_no_limit)
+                    : context.getString(R.string.tomorrow_minutes, pending);
+            limitText = context.getString(R.string.limit_tomorrow, limitText, pendingText);
+        }
         if (usage == null) {
             return limitText;
         }
