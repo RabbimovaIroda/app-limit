@@ -2,4 +2,34 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Ko'k mavzu, kunduzgi rejim. Tungi rejim ranglari: values-night/colors.xml -->
+
+    <!-- Asosiy rang: tugmalar, tanlangan elementlar -->
+    <color name="brand_primary">#1E5BC6</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_primary_container">#D9E2FF</color>
+    <color name="brand_on_primary_container">#001A43</color>
+
+    <!-- Yordamchi rang: kamroq e'tibor talab qiladigan joylar -->
+    <color name="brand_secondary">#575E71</color>
+    <color name="brand_on_secondary">#FFFFFF</color>
+    <color name="brand_secondary_container">#DBE2F9</color>
+    <color name="brand_on_secondary_container">#141B2C</color>
+
+    <!-- Fon va kartalar -->
+    <color name="brand_background">#F8F9FF</color>
+    <color name="brand_on_background">#191C20</color>
+    <color name="brand_surface_variant">#E0E2EC</color>
+    <color name="brand_on_surface_variant">#44474F</color>
+    <color name="brand_outline">#74777F</color>
+
+    <!-- Ro'yxatdagi ilova kartasi va uning chegarasi -->
+    <color name="brand_card">#FFFFFF</color>
+    <color name="brand_card_stroke">#E1E6F2</color>
+
+    <!-- Bloklash oynasi: gradient va oqish matn -->
+    <color name="block_gradient_start">#2563D6</color>
+    <color name="block_gradient_end">#0B2A6B</color>
+    <color name="block_text_soft">#D9FFFFFF</color>
 </resources>

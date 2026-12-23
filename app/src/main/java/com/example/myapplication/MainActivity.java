@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -79,8 +80,24 @@ public class MainActivity extends AppCompatActivity {
         // Fon oqimi bitta, shuning uchun bu ish ilovalar ro'yxati yuklangandan keyin bajariladi.
         executor.execute(() -> {
             DayUsage usage = allowed ? usageReader.readToday() : null;
-            runOnUiThread(() -> adapter.setUsage(usage));
+            runOnUiThread(() -> {
+                adapter.setUsage(usage);
+                updateSummary(usage != null);
+            });
         });
+    }
+
+    /** Tepadagi "Bugun jami" kartasini to'ldiradi. Vaqtni bilmasak, kartani yashiradi. */
+    private void updateSummary(boolean hasUsage) {
+        View card = findViewById(R.id.summaryCard);
+        if (!hasUsage) {
+            card.setVisibility(View.GONE);
+            return;
+        }
+        long totalMinutes = TimeUnit.MILLISECONDS.toMinutes(adapter.getTotalMillis());
+        TextView totalTime = findViewById(R.id.totalTime);
+        totalTime.setText(TimeText.format(this, totalMinutes));
+        card.setVisibility(View.VISIBLE);
     }
 
     /** Yetishmayotgan birinchi ruxsatni so'raydi. Hammasi yoqilgan bo'lsa, panelni yashiradi. */

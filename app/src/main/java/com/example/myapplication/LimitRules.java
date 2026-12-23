@@ -20,6 +20,19 @@ class LimitRules {
                 + calendar.get(Calendar.DAY_OF_MONTH);
     }
 
+    /** Yarim tungacha (limit yangilanguncha) necha daqiqa qolgani, yuqoriga yaxlitlangan. */
+    static long minutesUntilMidnight(Calendar now) {
+        Calendar midnight = (Calendar) now.clone(); // Asl vaqtni buzmaslik uchun nusxa.
+        midnight.add(Calendar.DAY_OF_MONTH, 1);
+        midnight.set(Calendar.HOUR_OF_DAY, 0);
+        midnight.set(Calendar.MINUTE, 0);
+        midnight.set(Calendar.SECOND, 0);
+        midnight.set(Calendar.MILLISECOND, 0);
+        long millis = midnight.getTimeInMillis() - now.getTimeInMillis();
+        // 30 soniya qolsa ham "0 daqiqa" emas, "1 daqiqa" deb ko'rsatamiz.
+        return (millis + 59_999) / 60_000;
+    }
+
     static int today() {
         return dayKey(Calendar.getInstance());
     }

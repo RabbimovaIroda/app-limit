@@ -44,4 +44,20 @@ public class LimitRulesTest {
         calendar.add(Calendar.DAY_OF_MONTH, 1);
         assertEquals(20270101, LimitRules.dayKey(calendar));
     }
+
+    @Test
+    public void minutesUntilMidnightInEvening() {
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2026, Calendar.DECEMBER, 23, 18, 40, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        assertEquals(5 * 60 + 20, LimitRules.minutesUntilMidnight(calendar));
+    }
+
+    @Test
+    public void lastSecondsRoundUpToOneMinute() {
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2026, Calendar.DECEMBER, 31, 23, 59, 30);
+        calendar.set(Calendar.MILLISECOND, 0);
+        assertEquals(1, LimitRules.minutesUntilMidnight(calendar));
+    }
 }

@@ -16,4 +16,9 @@
     <string name="tomorrow_minutes">%1$d daqiqa</string>
     <string name="limit_saved_tomorrow">Limitni oshirish yoki olib tashlash ertadan kuchga kiradi</string>
     <string name="cancel">Bekor qilish</string>
+    <string name="total_today">Bugun jami</string>
+    <string name="tap_hint">Ilovani bosib, kunlik limit qo\'ying</string>
+    <string name="apps_title">Ilovalar</string>
+    <string name="hours_minutes">%1$d soat %2$d daqiqa</string>
+    <string name="time_until_tomorrow">Ertagacha: %1$s</string>
 </resources>

@@ -10,6 +10,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
+
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -56,8 +59,41 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
         holder.icon.setImageDrawable(app.icon);
 
         holder.limit.setText(describe(holder.itemView.getContext(), app.packageName));
+        showProgress(holder.progress, app.packageName);
 
         holder.itemView.setOnClickListener(v -> listener.onAppClick(app, position));
+    }
+
+    /** Limitning necha foizi ishlatilganini chiziq bilan ko'rsatadi. */
+    private void showProgress(LinearProgressIndicator progress, String packageName) {
+        int limit = limitStore.getLimit(packageName);
+        // Limit yo'q yoki vaqtni bilmasak, ko'rsatadigan narsa yo'q.
+        if (usage == null || limit == LimitStore.NO_LIMIT) {
+            progress.setVisibility(View.GONE);
+            return;
+        }
+        long usedMinutes = TimeUnit.MILLISECONDS.toMinutes(usage.getMillis(packageName));
+        int percent = (int) Math.min(100, usedMinutes * 100 / limit);
+
+        // Limit tugagan bo'lsa chiziq qizil, aks holda ko'k.
+        int colorAttr = percent >= 100
+                ? com.google.android.material.R.attr.colorError
+                : androidx.appcompat.R.attr.colorPrimary;
+        progress.setIndicatorColor(MaterialColors.getColor(progress, colorAttr));
+        progress.setProgress(percent);
+        progress.setVisibility(View.VISIBLE);
+    }
+
+    /** Ro'yxatdagi ilovalarning bugungi umumiy vaqti, millisekundda. */
+    long getTotalMillis() {
+        if (usage == null) {
+            return 0;
+        }
+        long total = 0;
+        for (AppInfo app : apps) {
+            total += usage.getMillis(app.packageName);
+        }
+        return total;
     }
 
     /** Nom ostidagi matn: bugungi vaqt va limit. */
@@ -90,12 +126,14 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.AppViewH
         final ImageView icon;
         final TextView name;
         final TextView limit;
+        final LinearProgressIndicator progress;
 
         AppViewHolder(@NonNull View row) {
             super(row);
             icon = row.findViewById(R.id.appIcon);
             name = row.findViewById(R.id.appName);
             limit = row.findViewById(R.id.appLimit);
+            progress = row.findViewById(R.id.appProgress);
         }
     }
 }

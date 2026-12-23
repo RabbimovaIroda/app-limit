@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloklash oynasining foni: yuqoridan pastga ko'k gradient.
+     Ranglar colors.xml da (tungi rejimda to'qroq). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:endColor="@color/block_gradient_end"
+        android:startColor="@color/block_gradient_start" />
+</shape>

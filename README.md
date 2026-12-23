@@ -2,23 +2,31 @@
 
 Telefondagi ilovalarni (masalan, Instagram) kunlik vaqt bilan cheklaydigan shaxsiy Android ilova. Java o'rganish uchun qadam-baqadam yozilgan.
 
-| Ilovalar ro'yxati | Limit tanlash | Limit tugaganda |
+| Bosh ekran | Tungi rejim | Limit tugaganda |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/list.png" width="250" alt="Ilovalar ro'yxati: har birida bugungi vaqt va kunlik limit"> | <img src="docs/screenshots/dialog.png" width="250" alt="Chrome uchun limit tanlash oynasi"> | <img src="docs/screenshots/block.png" width="250" alt="Bugungi limit tugadi oynasi"> |
-| Har bir ilova ostida bugungi vaqt va limit | Limitsiz, 30, 60 yoki 120 daqiqa | Limiti tugagan ilova to'siladi |
+| <img src="screenshots/1-bosh-ekran-kunduzgi.png" width="250" alt="Bosh ekran: bugungi umumiy vaqt va ilovalar ro'yxati"> | <img src="screenshots/2-bosh-ekran-tungi.png" width="250" alt="Bosh ekran tungi rejimda"> | <img src="screenshots/3-limit-tugagan-qizil-chiziq.png" width="250" alt="Limiti tugagan ilova ostida qizil chiziq"> |
+| Bugungi umumiy vaqt va ilovalar | Telefon tungi rejimda bo'lsa | Limit tugasa, chiziq qizaradi |
 
-To'sish ekrani skrinshoti uchun sinov maqsadida vaqtincha 1 daqiqalik limit qo'yilgan. Ilovaning o'zida faqat 30, 60 va 120 daqiqa tanlanadi.
+| Bloklash oynasi | Bloklash, tungi rejim |
+|:---:|:---:|
+| <img src="screenshots/4-bloklash-kunduzgi.png" width="250" alt="Bugungi limit tugadi oynasi"> | <img src="screenshots/5-bloklash-tungi.png" width="250" alt="Bugungi limit tugadi oynasi tungi rejimda"> |
+| Ilova ochilganda shu oyna chiqadi | Yarim tungacha qolgan vaqt ham ko'rinadi |
+
+Skrinshotlarda tepada Accessibility ruxsati so'ralmoqda: u yoqilgach, bu panel yo'qoladi. Clock'ga sinov uchun vaqtincha 1 daqiqalik limit qo'yilgan. Ilovaning o'zida faqat 30, 60 va 120 daqiqa tanlanadi.
 
 ## Yuklab olish
 
-Tayyor APK: [Releases](https://github.com/RabbimovaIroda/app-limit/releases/latest) bo'limidagi `app-limit-1.0.apk`. O'rnatish yo'riqnomasi reliz sahifasida.
+Tayyor APK: [Releases](https://github.com/RabbimovaIroda/app-limit/releases/latest) bo'limidagi `app-limit-1.0.apk`. O'rnatish yo'riqnomasi reliz sahifasida. 1.0 versiyada hali eski dizayn: yuqoridagi yangi ko'rinish keyingi relizga kiradi.
 
 ## Imkoniyatlar
 
 - O'rnatilgan ilovalar nomi va ikonkasi bilan, alifbo tartibida ko'rsatiladi.
 - Istalgan ilovaga 30, 60 yoki 120 daqiqalik kunlik limit qo'yiladi.
+- Tepada barcha ilovalarning bugungi umumiy vaqti ko'rsatiladi ("Bugun jami").
 - Har bir ilova bugun necha daqiqa ishlatilgani ko'rsatiladi. Hisob har kuni yarim tunda noldan boshlanadi.
-- Limit tugagach, ilova ochilganda "Bugungi limit tugadi" oynasi chiqadi. Ilova ochiq turgan paytda vaqt tugasa ham shunday bo'ladi.
+- Limit qo'yilgan ilova ostidagi chiziq limitning qancha qismi ishlatilganini ko'rsatadi. Limit tugaganda u qizarib qoladi.
+- Limit tugagach, ilova ochilganda "Bugungi limit tugadi" oynasi chiqadi. Ilova ochiq turgan paytda vaqt tugasa ham shunday bo'ladi. Oynada ilova ikonkasi va yarim tungacha qolgan vaqt ko'rinadi.
+- Kunduzgi va tungi rejim: ranglar telefon sozlamasiga qarab o'zgaradi.
 - Limitni kamaytirish darhol kuchga kiradi. Oshirish yoki olib tashlash esa ertasi kundan ishlaydi: ro'yxatda "ertadan: 120 daqiqa" kabi ko'rinadi.
 - Telefon (qo'ng'iroq) va Sozlamalar hech qachon to'silmaydi, shuning uchun ro'yxatda ham ko'rinmaydi.
 
@@ -52,6 +60,7 @@ Android 11+ da ilovalar ro'yxatini ko'rish uchun manifestda `<queries>` ishlatil
 | `UsageReader.java`, `UsageCalculator.java` | Bugungi foydalanish vaqtini hisoblaydi |
 | `BlockerService.java` | Fonda ishlaydi va limiti tugagan ilovani to'sadi |
 | `BlockActivity.java` | "Bugungi limit tugadi" oynasi |
+| `TimeText.java` | Daqiqalarni "1 soat 15 daqiqa" ko'rinishiga keltiradi |
 
 ## Testlar
 

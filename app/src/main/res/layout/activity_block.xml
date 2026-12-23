@@ -1,34 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Fon har doim to'q ko'k, shuning uchun matnlar kunduzi ham, tunda ham oq. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_block"
     android:gravity="center"
     android:orientation="vertical"
     android:padding="32dp"
     tools:context=".BlockActivity">
 
+    <!-- To'silgan ilovaning ikonkasi, oq doira ichida -->
+    <FrameLayout
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:background="@drawable/bg_block_icon">
+
+        <ImageView
+            android:id="@+id/blockIcon"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            tools:src="@mipmap/ic_launcher" />
+
+    </FrameLayout>
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
         android:gravity="center"
         android:text="@string/block_title"
-        android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+        android:textColor="@color/white" />
 
     <TextView
         android:id="@+id/blockMessage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="12dp"
         android:gravity="center"
         android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="@color/block_text_soft"
         tools:text="@string/block_message" />
+
+    <TextView
+        android:id="@+id/blockTimeLeft"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_block_chip"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="10dp"
+        android:textAppearance="?attr/textAppearanceLabelLarge"
+        android:textColor="@color/white"
+        tools:text="Ertagacha: 5 soat 20 daqiqa" />
 
     <Button
         android:id="@+id/homeButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="@string/block_button" />
+        android:layout_marginTop="48dp"
+        android:paddingHorizontal="32dp"
+        android:text="@string/block_button"
+        android:textColor="@color/block_gradient_start"
+        app:backgroundTint="@color/white" />
 
 </LinearLayout>
