@@ -16,7 +16,7 @@ Skrinshotlarda tepada Accessibility ruxsati so'ralmoqda: u yoqilgach, bu panel y
 
 ## Yuklab olish
 
-Tayyor APK: [Releases](https://github.com/RabbimovaIroda/app-limit/releases/latest) bo'limidagi `app-limit-1.0.apk`. O'rnatish yo'riqnomasi reliz sahifasida. 1.0 versiyada hali eski dizayn: yuqoridagi yangi ko'rinish keyingi relizga kiradi.
+Tayyor APK: [Releases](https://github.com/RabbimovaIroda/app-limit/releases/latest) bo'limidagi eng yangi `app-limit-….apk` fayli. O'rnatish yo'riqnomasi reliz sahifasida. Yangi versiya eskisining ustidan o'rnatiladi, limitlar saqlanib qoladi.
 
 ## Imkoniyatlar
 
