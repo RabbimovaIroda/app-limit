@@ -1,8 +1,6 @@
 package com.example.myapplication;
 
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
@@ -19,11 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import java.text.Collator;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -59,8 +53,12 @@ public class MainActivity extends AppCompatActivity {
         View progress = findViewById(R.id.progress);
         appList.setLayoutManager(new LinearLayoutManager(this));
 
+        // "Bugun jami" kartasi bosilganda haftalik statistika ochiladi.
+        findViewById(R.id.summaryCard).setOnClickListener(v ->
+                startActivity(new Intent(this, StatsActivity.class)));
+
         executor.execute(() -> {
-            List<AppInfo> apps = loadApps();
+            List<AppInfo> apps = AppRepository.loadApps(this);
             // Ekranni faqat asosiy oqimda o'zgartirish mumkin.
             runOnUiThread(() -> {
                 progress.setVisibility(View.GONE);
@@ -152,30 +150,5 @@ public class MainActivity extends AppCompatActivity {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
-    }
-
-    /** Ishga tushirish ikonkasi bor ilovalarni topib, nomi bo'yicha saralaydi. */
-    private List<AppInfo> loadApps() {
-        PackageManager pm = getPackageManager();
-        Intent launcherIntent = new Intent(Intent.ACTION_MAIN);
-        launcherIntent.addCategory(Intent.CATEGORY_LAUNCHER);
-
-        List<AppInfo> apps = new ArrayList<>();
-        // Qo'ng'iroq va Sozlamalarga limit qo'yilmaydi, ro'yxatda ham ko'rsatmaymiz.
-        Set<String> seen = new HashSet<>(EssentialApps.get(this));
-        seen.add(getPackageName()); // O'zimizning ilovani ko'rsatmaymiz.
-
-        for (ResolveInfo info : pm.queryIntentActivities(launcherIntent, 0)) {
-            String packageName = info.activityInfo.packageName;
-            // Bitta ilovaning bir nechta ikonkasi bo'lsa, faqat birinchisini olamiz.
-            if (seen.add(packageName)) {
-                String name = info.activityInfo.applicationInfo.loadLabel(pm).toString();
-                apps.add(new AppInfo(name, packageName, info.loadIcon(pm)));
-            }
-        }
-
-        Collator collator = Collator.getInstance();
-        apps.sort((a, b) -> collator.compare(a.name, b.name));
-        return apps;
     }
 }

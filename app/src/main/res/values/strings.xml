@@ -21,4 +21,15 @@
     <string name="apps_title">Ilovalar</string>
     <string name="hours_minutes">%1$d soat %2$d daqiqa</string>
     <string name="time_until_tomorrow">Ertagacha: %1$s</string>
+    <string name="stats_link">Haftalik statistika ›</string>
+    <string name="stats_title">Haftalik statistika</string>
+    <string name="back">Orqaga</string>
+    <string name="week_total">7 kunda jami</string>
+    <string name="daily_average">Kunlik o\'rtacha</string>
+    <string name="today">Bugun</string>
+    <string name="yesterday">Kecha</string>
+    <string name="day_title">%1$s, %2$d-%3$s</string>
+    <string name="chart_hint">Boshqa kunni ko\'rish uchun ustunni bosing</string>
+    <string name="top_apps">Eng ko\'p ishlatilganlar</string>
+    <string name="no_usage_day">Bu kuni ilovalar deyarli ishlatilmagan</string>
 </resources>

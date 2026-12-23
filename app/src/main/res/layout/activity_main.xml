@@ -23,6 +23,8 @@
         android:id="@+id/summaryCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
         android:layout_marginHorizontal="16dp"
         android:visibility="gone"
         app:cardBackgroundColor="?attr/colorPrimaryContainer"
@@ -60,6 +62,15 @@
                 android:text="@string/tap_hint"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="?attr/colorOnPrimaryContainer" />
+
+            <!-- Butun karta bosiladi, bu yozuv faqat shuni ko'rsatadi -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/stats_link"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorPrimary" />
 
         </LinearLayout>
 

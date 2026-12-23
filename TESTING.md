@@ -25,19 +25,28 @@ Accessibility tugmasi bosilmasa: Sozlamalar → Ilovalar → App limit → ⋮ �
 | Limitni kamaytiring | Darhol kuchga kiradi |
 | Limitni oshiring yoki olib tashlang | "ertadan: ..." deb yoziladi, bugun eskisi amal qiladi |
 
-## 4. Yarim tun
+## 4. Haftalik statistika
+| Qadam | Kutilgan natija |
+|---|---|
+| "Bugun jami" kartasini bosing | "Haftalik statistika" ekrani ochiladi |
+| "Bugun" ustuni ostidagi vaqt | Bosh ekrandagi "Bugun jami" bilan bir xil |
+| Kechagi ustunni bosing | Sarlavha "Kecha, ..." bo'ladi, pastda kechagi ilovalar chiqadi |
+| Bir necha kun foydalangandan keyin | Har bir kunning ustuni o'z balandligida, o'rtacha mantiqan to'g'ri |
+| Orqaga strelkasi | Bosh ekranga qaytadi |
+
+## 5. Yarim tun
 | Qadam | Kutilgan natija |
 |---|---|
 | Kechqurun limitni tugating | Ilova to'siladi |
 | 00:00 dan keyin oching | Ilova ochiladi, "Bugun: 0 daqiqa" |
 | Kecha limitni oshirgan bo'lsangiz | Endi yangi limit ko'rsatiladi |
 
-## 5. Telefonni o'chirib yoqish
+## 6. Telefonni o'chirib yoqish
 | Qadam | Kutilgan natija |
 |---|---|
 | Limiti tugagan ilova bilan telefonni qayta yoqing | Qulfni ochgach, ilova yana to'siladi |
 
-## 6. Ruxsat o'chirilsa
+## 7. Ruxsat o'chirilsa
 | Qadam | Kutilgan natija |
 |---|---|
 | Usage Access yoki Accessibility'ni o'chiring | Ilovalar to'silmaydi, App limit ochilganda yana ruxsat so'raydi |
