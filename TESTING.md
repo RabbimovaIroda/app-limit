@@ -7,7 +7,7 @@ Avtomatik testlar hisob-kitobni tekshiradi, lekin telefonning o'zini emas. Har b
 |---|---|
 | App limit'ni birinchi marta oching | Tepada Usage Access so'raladi |
 | Usage Access'ni yoqing | Ilovalar ostida "Bugun: N daqiqa" chiqadi, endi Accessibility so'raladi |
-| Accessibility'ni yoqing | Tepadagi panel yo'qoladi |
+| Accessibility'ni yoqing va ilovaga qayting | Tepadagi banner silliq yo'qoladi |
 
 Accessibility tugmasi bosilmasa: Sozlamalar → Ilovalar → App limit → ⋮ → **Allow restricted settings**.
 
@@ -22,12 +22,17 @@ Accessibility tugmasi bosilmasa: Sozlamalar → Ilovalar → App limit → ⋮ �
 ## 3. Limitni o'zgartirish
 | Qadam | Kutilgan natija |
 |---|---|
+| Limiti yo'q ilovada "+ Limit"ni bosing | Pastdan limit oynasi chiqadi, ilova sahifasi ochilmaydi |
+| Maydonga 0 yoki 2000 yozing | "1 dan 1440 gacha" xatosi chiqadi |
+| 45 yozib saqlang | Qatorda "Kunlik limit: 45 daqiqa" va chiziq paydo bo'ladi |
 | Limitni kamaytiring | Darhol kuchga kiradi |
 | Limitni oshiring yoki olib tashlang | "ertadan: ..." deb yoziladi, bugun eskisi amal qiladi |
 
 ## 4. Haftalik statistika
 | Qadam | Kutilgan natija |
 |---|---|
+| ⋮ → Kunlik maqsad → 1 soat | Doira to'la boshlaydi, "Maqsadning N%i ishlatildi" yoziladi |
+| Ro'yxatdagi qatorni bosing | Ilova sahifasi: bugungi vaqt, limit va 7 kunlik diagramma |
 | "Bugun jami" kartasini bosing | "Haftalik statistika" ekrani ochiladi |
 | "Bugun" ustuni ostidagi vaqt | Bosh ekrandagi "Bugun jami" bilan bir xil |
 | Kechagi ustunni bosing | Sarlavha "Kecha, ..." bo'ladi, pastda kechagi ilovalar chiqadi |

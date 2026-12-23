@@ -15,7 +15,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -80,19 +79,15 @@ public class StatsActivity extends AppCompatActivity {
 
         long[] minutes = new long[DAYS];
         String[] labels = new String[DAYS];
-        String[] shortNames = getResources().getStringArray(R.array.weekdays_short);
         StringBuilder description = new StringBuilder();
         long weekTotal = 0;
 
         for (int i = 0; i < DAYS; i++) {
             minutes[i] = dayMinutes(days.get(i));
             weekTotal += minutes[i];
-            Calendar day = calendarOf(i);
-            labels[i] = i == DAYS - 1
-                    ? getString(R.string.today)
-                    : shortNames[day.get(Calendar.DAY_OF_WEEK) - 1];
+            labels[i] = DayNames.shortLabel(this, days.get(i).dayStart, DAYS - 1 - i);
             // Ekranni ovoz bilan o'qiydigan dasturlar (TalkBack) uchun matn.
-            description.append(dayName(i)).append(": ")
+            description.append(DayNames.fullName(this, days.get(i).dayStart, DAYS - 1 - i)).append(": ")
                     .append(TimeText.format(this, minutes[i])).append(". ");
         }
         chart.setData(minutes, labels);
@@ -111,11 +106,8 @@ public class StatsActivity extends AppCompatActivity {
         chart.setSelected(index);
         DayStats day = days.get(index);
 
-        Calendar date = calendarOf(index);
-        String[] months = getResources().getStringArray(R.array.months);
         TextView title = findViewById(R.id.dayTitle);
-        title.setText(getString(R.string.day_title, dayName(index),
-                date.get(Calendar.DAY_OF_MONTH), months[date.get(Calendar.MONTH)]));
+        title.setText(DayNames.title(this, day.dayStart, DAYS - 1 - index));
         TextView dayTotal = findViewById(R.id.dayTotal);
         dayTotal.setText(TimeText.format(this, dayMinutes(day)));
 
@@ -157,23 +149,5 @@ public class StatsActivity extends AppCompatActivity {
             millis += day.getMillis(app.packageName);
         }
         return TimeUnit.MILLISECONDS.toMinutes(millis);
-    }
-
-    private Calendar calendarOf(int index) {
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTimeInMillis(days.get(index).dayStart);
-        return calendar;
-    }
-
-    /** "Bugun", "Kecha" yoki hafta kunining to'liq nomi. */
-    private String dayName(int index) {
-        if (index == DAYS - 1) {
-            return getString(R.string.today);
-        }
-        if (index == DAYS - 2) {
-            return getString(R.string.yesterday);
-        }
-        String[] names = getResources().getStringArray(R.array.weekdays);
-        return names[calendarOf(index).get(Calendar.DAY_OF_WEEK) - 1];
     }
 }

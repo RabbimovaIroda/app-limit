@@ -1,71 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ro'yxatdagi bitta ilova kartasi -->
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Ro'yxatdagi bitta qator. Butun qator bosiladi; "+ Limit" tugmasi alohida. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="4dp"
-    android:layout_marginVertical="5dp"
+    android:background="?attr/selectableItemBackground"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/brand_card"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="0dp"
-    app:strokeColor="@color/brand_card_stroke"
-    app:strokeWidth="1dp">
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp"
+    tools:ignore="Overdraw">
 
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/appIcon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:importantForAccessibility="no"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.AppIcon" />
+
+    <!-- Matnlar qator tavsifiga kiradi, shuning uchun alohida o'qilmaydi -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="14dp">
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="vertical">
 
-        <ImageView
-            android:id="@+id/appIcon"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:importantForAccessibility="no" />
-
-        <LinearLayout
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/appName"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.App.Body.Bold"
+            tools:text="Instagram" />
 
-            <TextView
-                android:id="@+id/appName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
-                tools:text="Instagram" />
+        <TextView
+            android:id="@+id/appLimit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.App.Subtitle"
+            tools:text="Bugun: 12 daqiqa · Kunlik limit: 30 daqiqa" />
 
-            <TextView
-                android:id="@+id/appLimit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                tools:text="Bugun: 12 daqiqa · Kunlik limit: 30 daqiqa" />
+        <!-- Faqat limit qo'yilgan bo'lsa: chiziq va foiz -->
+        <LinearLayout
+            android:id="@+id/progressRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="visible">
 
-            <!-- Limitning qancha qismi ishlatilgani. Limit bo'lmasa yashiriladi. -->
             <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/appProgress"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:visibility="gone"
+                android:layout_weight="1"
                 app:trackColor="?attr/colorSurfaceVariant"
-                app:trackCornerRadius="3dp"
-                app:trackThickness="6dp"
-                tools:progress="40"
-                tools:visibility="visible" />
+                app:trackCornerRadius="2.5dp"
+                app:trackThickness="5dp"
+                tools:progress="40" />
+
+            <TextView
+                android:id="@+id/appPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end"
+                android:minWidth="36dp"
+                android:textAppearance="@style/TextAppearance.App.Subtitle"
+                android:textStyle="bold"
+                tools:text="40%" />
 
         </LinearLayout>
 
     </LinearLayout>
 
-</com.google.android.material.card.MaterialCardView>
+    <!-- Faqat limit yo'q bo'lsa. O'z click'i bor, qatorni bosmaydi. -->
+    <Button
+        android:id="@+id/addLimitButton"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:minWidth="0dp"
+        android:paddingHorizontal="14dp"
+        android:text="@string/add_limit"
+        android:visibility="gone"
+        app:strokeColor="?attr/colorPrimary"
+        tools:visibility="visible" />
+
+</LinearLayout>

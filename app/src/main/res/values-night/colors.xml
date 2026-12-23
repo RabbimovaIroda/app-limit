@@ -1,27 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Ko'k mavzu, tungi rejim. Nomlar values/colors.xml dagi bilan bir xil:
+    <!-- Tungi rejim. Nomlar values/colors.xml dagi bilan bir xil:
          telefon tungi rejimda bo'lsa, Android shu fayldagi ranglarni oladi. -->
 
-    <color name="brand_primary">#B0C6FF</color>
-    <color name="brand_on_primary">#002D6C</color>
-    <color name="brand_primary_container">#00429A</color>
-    <color name="brand_on_primary_container">#D9E2FF</color>
+    <!-- To'q fonda o'qilishi uchun aksent ochroq: kartada 5.7:1 -->
+    <color name="brand_primary">#7A8CFF</color>
+    <color name="brand_on_primary">#000000</color>
+    <color name="brand_primary_container">#1F2A6B</color>
+    <color name="brand_on_primary_container">#E3E8FF</color>
 
-    <color name="brand_secondary">#BFC6DC</color>
-    <color name="brand_on_secondary">#293041</color>
-    <color name="brand_secondary_container">#3F4759</color>
-    <color name="brand_on_secondary_container">#DBE2F9</color>
+    <color name="brand_secondary">#AEAEB2</color>
+    <color name="brand_on_secondary">#000000</color>
+    <color name="brand_secondary_container">#2C2C2E</color>
+    <color name="brand_on_secondary_container">#FFFFFF</color>
 
-    <color name="brand_background">#111318</color>
-    <color name="brand_on_background">#E2E2E9</color>
-    <color name="brand_surface_variant">#44474F</color>
-    <color name="brand_on_surface_variant">#C4C6D0</color>
-    <color name="brand_outline">#8E9099</color>
+    <color name="brand_background">#000000</color>
+    <color name="brand_on_background">#FFFFFF</color>
+    <color name="brand_surface_variant">#3A3A3C</color>
+    <color name="brand_on_surface_variant">#AEAEB2</color>
+    <color name="brand_outline">#48484A</color>
+    <color name="brand_card">#1C1C1E</color>
+    <color name="brand_card_stroke">#2C2C2E</color>
 
-    <color name="brand_card">#1B1E24</color>
-    <color name="brand_card_stroke">#2A2E36</color>
+    <color name="status_green">#30D158</color>
+    <color name="status_amber">#FFD60A</color>
+    <color name="status_red">#FF453A</color>
+    <color name="status_green_text">#30D158</color>
+    <color name="status_amber_text">#FFD60A</color>
+    <color name="status_red_text">#FF6961</color>
 
-    <color name="block_gradient_start">#16408F</color>
-    <color name="block_gradient_end">#060F26</color>
+    <color name="block_gradient_start">#2A3FB8</color>
+    <color name="block_gradient_end">#0A0F33</color>
 </resources>

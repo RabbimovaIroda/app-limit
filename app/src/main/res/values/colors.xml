@@ -2,33 +2,40 @@
 <resources>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Ko'k mavzu, kunduzgi rejim. Tungi rejim ranglari: values-night/colors.xml -->
+    <!-- Kunduzgi rejim. Tungi rejim ranglari: values-night/colors.xml -->
 
-    <!-- Asosiy rang: tugmalar, tanlangan elementlar -->
-    <color name="brand_primary">#1E5BC6</color>
+    <!-- Asosiy aksent (indigo-ko'k): tugmalar, havolalar. Oq fonda kontrast 5.1:1 -->
+    <color name="brand_primary">#3A5AFF</color>
     <color name="brand_on_primary">#FFFFFF</color>
-    <color name="brand_primary_container">#D9E2FF</color>
-    <color name="brand_on_primary_container">#001A43</color>
+    <color name="brand_primary_container">#E3E8FF</color>
+    <color name="brand_on_primary_container">#0B1A66</color>
 
-    <!-- Yordamchi rang: kamroq e'tibor talab qiladigan joylar -->
-    <color name="brand_secondary">#575E71</color>
+    <color name="brand_secondary">#5B5B60</color>
     <color name="brand_on_secondary">#FFFFFF</color>
-    <color name="brand_secondary_container">#DBE2F9</color>
-    <color name="brand_on_secondary_container">#141B2C</color>
+    <color name="brand_secondary_container">#EEF0FF</color>
+    <color name="brand_on_secondary_container">#1C1C1E</color>
 
-    <!-- Fon va kartalar -->
-    <color name="brand_background">#F8F9FF</color>
-    <color name="brand_on_background">#191C20</color>
-    <color name="brand_surface_variant">#E0E2EC</color>
-    <color name="brand_on_surface_variant">#44474F</color>
-    <color name="brand_outline">#74777F</color>
-
-    <!-- Ro'yxatdagi ilova kartasi va uning chegarasi -->
+    <!-- Fon, kartalar va matn -->
+    <color name="brand_background">#F2F2F7</color>
+    <color name="brand_on_background">#1C1C1E</color>
+    <color name="brand_surface_variant">#E5E5EA</color>
+    <!-- Ikkinchi darajali matn: oq kartada 6.8:1 -->
+    <color name="brand_on_surface_variant">#5B5B60</color>
+    <color name="brand_outline">#C7C7CC</color>
     <color name="brand_card">#FFFFFF</color>
-    <color name="brand_card_stroke">#E1E6F2</color>
+    <color name="brand_card_stroke">#E5E5EA</color>
+
+    <!-- Holat ranglari: chiziq uchun (spetsifikatsiya bo'yicha) -->
+    <color name="status_green">#34C759</color>
+    <color name="status_amber">#FF9F0A</color>
+    <color name="status_red">#FF3B30</color>
+    <!-- Holat ranglari: matn uchun, oq fonda kamida 4.5:1 kontrast -->
+    <color name="status_green_text">#1E7B34</color>
+    <color name="status_amber_text">#B35900</color>
+    <color name="status_red_text">#C4161C</color>
 
     <!-- Bloklash oynasi: gradient va oqish matn -->
-    <color name="block_gradient_start">#2563D6</color>
-    <color name="block_gradient_end">#0B2A6B</color>
+    <color name="block_gradient_start">#3A5AFF</color>
+    <color name="block_gradient_end">#1B2A9E</color>
     <color name="block_text_soft">#D9FFFFFF</color>
 </resources>

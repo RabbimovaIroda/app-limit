@@ -3,19 +3,25 @@ package com.example.myapplication;
 import android.content.Intent;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.transition.TransitionManager;
+import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.divider.MaterialDividerItemDecoration;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -24,12 +30,14 @@ import java.util.concurrent.TimeUnit;
 
 public class MainActivity extends AppCompatActivity {
 
-    // Tanlash mumkin bo'lgan limitlar, daqiqada.
-    private static final int[] LIMIT_CHOICES = {LimitStore.NO_LIMIT, 30, 60, 120};
+    // "Kunlik maqsad" menyusidagi variantlar, daqiqada.
+    private static final int[] GOAL_CHOICES = {GoalStore.NO_GOAL, 60, 120, 180, 240};
 
     private LimitStore limitStore;
+    private GoalStore goalStore;
     private UsageReader usageReader;
     private AppListAdapter adapter;
+    private boolean hasUsage;
 
     // Og'ir ishni ekranni qotirmasdan bajaradigan fon oqimi.
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -47,23 +55,53 @@ public class MainActivity extends AppCompatActivity {
         });
 
         limitStore = new LimitStore(this);
+        goalStore = new GoalStore(this);
         usageReader = new UsageReader(this);
 
-        RecyclerView appList = findViewById(R.id.appList);
-        View progress = findViewById(R.id.progress);
-        appList.setLayoutManager(new LinearLayoutManager(this));
+        // Nav bar: orqaga strelka (tizimning "Orqaga"si bilan bir xil) va "⋮" menyu.
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        toolbar.inflateMenu(R.menu.main_menu);
+        toolbar.setOnMenuItemClickListener(this::onMenuItemClick);
 
         // "Bugun jami" kartasi bosilganda haftalik statistika ochiladi.
-        findViewById(R.id.summaryCard).setOnClickListener(v ->
-                startActivity(new Intent(this, StatsActivity.class)));
+        View summary = findViewById(R.id.summaryCard);
+        summary.setOnClickListener(v -> openStats());
+        ViewCompat.replaceAccessibilityAction(summary, AccessibilityActionCompat.ACTION_CLICK,
+                getString(R.string.open_stats_action), null);
 
+        RecyclerView appList = findViewById(R.id.appList);
+        appList.setLayoutManager(new LinearLayoutManager(this));
+        // Qatorlar orasida ingichka chiziq, ikonka ostidan boshlanadi.
+        MaterialDividerItemDecoration divider =
+                new MaterialDividerItemDecoration(this, LinearLayoutManager.VERTICAL);
+        divider.setDividerInsetStart(Math.round(68 * getResources().getDisplayMetrics().density));
+        divider.setDividerColor(MaterialColors.getColor(appList,
+                com.google.android.material.R.attr.colorSurfaceVariant));
+        divider.setLastItemDecorated(false);
+        appList.addItemDecoration(divider);
+
+        View progress = findViewById(R.id.progress);
         executor.execute(() -> {
             List<AppInfo> apps = AppRepository.loadApps(this);
             // Ekranni faqat asosiy oqimda o'zgartirish mumkin.
             runOnUiThread(() -> {
                 progress.setVisibility(View.GONE);
-                adapter = new AppListAdapter(apps, limitStore, this::showLimitDialog);
+                adapter = new AppListAdapter(apps, limitStore, new AppListAdapter.Listener() {
+                    @Override
+                    public void onAppClick(AppInfo app) {
+                        startActivity(AppDetailsActivity.createIntent(MainActivity.this, app.packageName));
+                    }
+
+                    @Override
+                    public void onAddLimit(AppInfo app, int position) {
+                        LimitSheet.show(MainActivity.this, app.packageName, app.name, limitStore,
+                                () -> adapter.notifyItemChanged(position));
+                    }
+                });
                 appList.setAdapter(adapter);
+                TextView count = findViewById(R.id.appCount);
+                count.setText(getString(R.string.apps_count, apps.size()));
             });
         });
     }
@@ -80,29 +118,75 @@ public class MainActivity extends AppCompatActivity {
             DayUsage usage = allowed ? usageReader.readToday() : null;
             runOnUiThread(() -> {
                 adapter.setUsage(usage);
-                updateSummary(usage != null);
+                hasUsage = usage != null;
+                updateSummary();
             });
         });
     }
 
-    /** Tepadagi "Bugun jami" kartasini to'ldiradi. Vaqtni bilmasak, kartani yashiradi. */
-    private void updateSummary(boolean hasUsage) {
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
+    }
+
+    private boolean onMenuItemClick(MenuItem item) {
+        if (item.getItemId() == R.id.action_goal) {
+            showGoalDialog();
+            return true;
+        }
+        if (item.getItemId() == R.id.action_stats) {
+            openStats();
+            return true;
+        }
+        return false;
+    }
+
+    private void openStats() {
+        startActivity(new Intent(this, StatsActivity.class));
+    }
+
+    /** "Bugun jami" kartasi: doira, daqiqalar va holat matni. */
+    private void updateSummary() {
         View card = findViewById(R.id.summaryCard);
         if (!hasUsage) {
             card.setVisibility(View.GONE);
             return;
         }
-        long totalMinutes = TimeUnit.MILLISECONDS.toMinutes(adapter.getTotalMillis());
-        TextView totalTime = findViewById(R.id.totalTime);
-        totalTime.setText(TimeText.format(this, totalMinutes));
+        long minutes = TimeUnit.MILLISECONDS.toMinutes(adapter.getTotalMillis());
+        TextView ringMinutes = findViewById(R.id.ringMinutes);
+        ringMinutes.setText(String.valueOf(minutes));
+
+        ProgressRingView ring = findViewById(R.id.progressRing);
+        int goal = goalStore.getGoalMinutes();
+        String status;
+        if (goal == GoalStore.NO_GOAL) {
+            ring.setProgress(0, MaterialColors.getColor(ring, androidx.appcompat.R.attr.colorPrimary));
+            status = getString(R.string.no_goal);
+        } else {
+            int percent = UsageProgress.percent(minutes, goal);
+            ring.setProgress(percent / 100f, StatusColors.bar(this, UsageProgress.level(percent)));
+            status = minutes <= goal
+                    ? getString(R.string.goal_left, percent, TimeText.format(this, goal - minutes))
+                    : getString(R.string.goal_over, TimeText.format(this, minutes - goal));
+        }
+        TextView statusView = findViewById(R.id.summaryStatus);
+        statusView.setText(status);
+        card.setContentDescription(
+                getString(R.string.summary_description, TimeText.format(this, minutes), status));
         card.setVisibility(View.VISIBLE);
     }
 
-    /** Yetishmayotgan birinchi ruxsatni so'raydi. Hammasi yoqilgan bo'lsa, panelni yashiradi. */
+    /** Yetishmayotgan birinchi ruxsatni so'raydi. Hammasi berilsa, banner animatsiya bilan yo'qoladi. */
     private void updatePermissionPanel(boolean usageAllowed) {
         View panel = findViewById(R.id.permissionPanel);
         if (usageAllowed && BlockerService.isEnabled(this)) {
-            panel.setVisibility(View.GONE);
+            if (panel.getVisibility() == View.VISIBLE) {
+                // Ustundagi o'zgarishni silliq ko'rsatadi. "Animatsiyalarni o'chirish"
+                // yoqilgan telefonda Android uni o'zi darhol bajaradi.
+                TransitionManager.beginDelayedTransition((ViewGroup) findViewById(R.id.contentColumn));
+                panel.setVisibility(View.GONE);
+            }
             return;
         }
         int text = usageAllowed ? R.string.accessibility_text : R.string.permission_text;
@@ -117,35 +201,24 @@ public class MainActivity extends AppCompatActivity {
         panel.setVisibility(View.VISIBLE);
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        executor.shutdown();
-    }
-
-    /** Bosilgan ilova uchun limit tanlash oynasini ochadi. */
-    private void showLimitDialog(AppInfo app, int position) {
-        int currentLimit = limitStore.getLimit(app.packageName);
-        String[] labels = new String[LIMIT_CHOICES.length];
+    /** "⋮ → Kunlik maqsad": doira shu maqsadga nisbatan to'ladi. */
+    private void showGoalDialog() {
+        int current = goalStore.getGoalMinutes();
+        String[] labels = new String[GOAL_CHOICES.length];
         int selected = 0;
-        for (int i = 0; i < LIMIT_CHOICES.length; i++) {
-            int minutes = LIMIT_CHOICES[i];
-            labels[i] = minutes == LimitStore.NO_LIMIT
-                    ? getString(R.string.no_limit)
-                    : getString(R.string.limit_minutes, minutes);
-            if (minutes == currentLimit) {
+        for (int i = 0; i < GOAL_CHOICES.length; i++) {
+            labels[i] = GOAL_CHOICES[i] == GoalStore.NO_GOAL
+                    ? getString(R.string.goal_none)
+                    : getString(R.string.goal_hours, GOAL_CHOICES[i] / 60);
+            if (GOAL_CHOICES[i] == current) {
                 selected = i;
             }
         }
-
         new MaterialAlertDialogBuilder(this)
-                .setTitle(app.name)
+                .setTitle(R.string.goal_title)
                 .setSingleChoiceItems(labels, selected, (dialog, which) -> {
-                    boolean appliedNow = limitStore.requestLimit(app.packageName, LIMIT_CHOICES[which]);
-                    if (!appliedNow) {
-                        Toast.makeText(this, R.string.limit_saved_tomorrow, Toast.LENGTH_LONG).show();
-                    }
-                    adapter.notifyItemChanged(position); // Faqat shu qatorni yangilaymiz.
+                    goalStore.setGoalMinutes(GOAL_CHOICES[which]);
+                    updateSummary();
                     dialog.dismiss();
                 })
                 .setNegativeButton(R.string.cancel, null)

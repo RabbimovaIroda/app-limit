@@ -5,14 +5,19 @@ Telefondagi ilovalarni (masalan, Instagram) kunlik vaqt bilan cheklaydigan shaxs
 | Bosh ekran | Tungi rejim | Limit tugaganda |
 |:---:|:---:|:---:|
 | <img src="screenshots/1-bosh-ekran-kunduzgi.png" width="250" alt="Bosh ekran: bugungi umumiy vaqt va ilovalar ro'yxati"> | <img src="screenshots/2-bosh-ekran-tungi.png" width="250" alt="Bosh ekran tungi rejimda"> | <img src="screenshots/3-limit-tugagan-qizil-chiziq.png" width="250" alt="Limiti tugagan ilova ostida qizil chiziq"> |
-| Bugungi umumiy vaqt va ilovalar | Telefon tungi rejimda bo'lsa | Limit tugasa, chiziq qizaradi |
+| Kunlik maqsad doirasi va ilovalar | Telefon tungi rejimda bo'lsa | Limit tugasa, chiziq qizaradi |
 
 | Bloklash oynasi | Bloklash, tungi rejim | Haftalik statistika |
 |:---:|:---:|:---:|
 | <img src="screenshots/4-bloklash-kunduzgi.png" width="250" alt="Bugungi limit tugadi oynasi"> | <img src="screenshots/5-bloklash-tungi.png" width="250" alt="Bugungi limit tugadi oynasi tungi rejimda"> | <img src="screenshots/6-statistika.png" width="250" alt="Oxirgi 7 kunning ustunli diagrammasi va eng ko'p ishlatilgan ilovalar"> |
 | Ilova ochilganda shu oyna chiqadi | Yarim tungacha qolgan vaqt ham ko'rinadi | 7 kunlik diagramma va kunning ilovalari |
 
-Skrinshotlarda tepada Accessibility ruxsati so'ralmoqda: u yoqilgach, bu panel yo'qoladi. Statistika skrinshoti yangi emulatorda olingan, unda tarix faqat bir kunlik, shuning uchun bitta ustun to'lgan. Clock'ga sinov uchun vaqtincha 1 daqiqalik limit qo'yilgan. Ilovaning o'zida faqat 30, 60 va 120 daqiqa tanlanadi.
+| Limit oynasi | Ilova sahifasi |
+|:---:|:---:|
+| <img src="screenshots/7-limit-oynasi.png" width="250" alt="Pastdan chiqadigan limit oynasi: 30, 60, 120 tugmalari va daqiqa yozish maydoni"> | <img src="screenshots/8-ilova-tafsiloti.png" width="250" alt="Bitta ilova sahifasi: bugungi vaqt, limit va 7 kunlik diagramma"> |
+| Tayyor variant yoki istalgan daqiqa | Qatorni bossangiz ochiladi |
+
+Skrinshotlar yangi emulatorda olingan: tarix faqat bir kunlik, shuning uchun diagrammada bitta ustun to'lgan. Ranglarni ko'rsatish uchun Clock, Files va YouTube'ga 1–3 daqiqalik limit qo'yilgan.
 
 ## Yuklab olish
 
@@ -21,13 +26,15 @@ Tayyor APK: [Releases](https://github.com/RabbimovaIroda/app-limit/releases/late
 ## Imkoniyatlar
 
 - O'rnatilgan ilovalar nomi va ikonkasi bilan, alifbo tartibida ko'rsatiladi.
-- Istalgan ilovaga 30, 60 yoki 120 daqiqalik kunlik limit qo'yiladi.
-- Tepada barcha ilovalarning bugungi umumiy vaqti ko'rsatiladi ("Bugun jami").
+- Istalgan ilovaga kunlik limit qo'yiladi: 30, 60, 120 daqiqa yoki o'zingiz yozgan istalgan son (1–1440). Limiti yo'q ilova yonida "+ Limit" tugmasi turadi.
+- Tepadagi "Bugun jami" kartasida barcha ilovalarning bugungi umumiy vaqti va doira bor. **Kunlik maqsad** (⋮ menyusi, 1–4 soat) qo'yilsa, doira shu maqsadga nisbatan to'ladi va qancha qolgani yoziladi. Maqsad hech narsani to'smaydi, faqat ko'rsatadi.
 - Har bir ilova bugun necha daqiqa ishlatilgani ko'rsatiladi. Hisob har kuni yarim tunda noldan boshlanadi.
-- Limit qo'yilgan ilova ostidagi chiziq limitning qancha qismi ishlatilganini ko'rsatadi. Limit tugaganda u qizarib qoladi.
+- Limit qo'yilgan ilova ostidagi chiziq va foiz limitning qancha qismi ishlatilganini ko'rsatadi: 60% gacha yashil, 85% gacha sariq, undan keyin qizil.
+- **Ilova sahifasi:** ro'yxatdagi qatorni bossangiz, shu ilovaning bugungi vaqti, limiti va oxirgi 7 kunlik diagrammasi ochiladi. Limitni shu yerdan ham o'zgartirish mumkin.
 - Limit tugagach, ilova ochilganda "Bugungi limit tugadi" oynasi chiqadi. Ilova ochiq turgan paytda vaqt tugasa ham shunday bo'ladi. Oynada ilova ikonkasi va yarim tungacha qolgan vaqt ko'rinadi.
 - **Haftalik statistika:** "Bugun jami" kartasini bossangiz, oxirgi 7 kunning ustunli diagrammasi ochiladi. Haftalik jami va kunlik o'rtacha ko'rsatiladi. Ustunni bossangiz, o'sha kuni eng ko'p ishlatilgan ilovalar chiqadi.
 - Kunduzgi va tungi rejim: ranglar telefon sozlamasiga qarab o'zgaradi.
+- TalkBack har bir qatorni bitta gap qilib o'qiydi ("Camera, bugun 9 daqiqa, kunlik limit 30 daqiqa, 30 foiz ishlatilgan"). "Animatsiyalarni o'chirish" yoqilgan bo'lsa, animatsiyalar ko'rsatilmaydi.
 - Limitni kamaytirish darhol kuchga kiradi. Oshirish yoki olib tashlash esa ertasi kundan ishlaydi: ro'yxatda "ertadan: 120 daqiqa" kabi ko'rinadi.
 - Telefon (qo'ng'iroq) va Sozlamalar hech qachon to'silmaydi, shuning uchun ro'yxatda ham ko'rinmaydi.
 
@@ -55,8 +62,13 @@ Android 11+ da ilovalar ro'yxatini ko'rish uchun manifestda `<queries>` ishlatil
 
 | Fayl | Vazifasi |
 |---|---|
-| `MainActivity.java` | Asosiy ekran: ilovalar ro'yxati, limit tanlash, ruxsat so'rash |
-| `AppListAdapter.java` | Ro'yxatning har bir qatorini to'ldiradi |
+| `MainActivity.java` | Asosiy ekran: "Bugun jami" kartasi, kunlik maqsad, ruxsat banneri, ilovalar ro'yxati |
+| `AppListAdapter.java` | Ro'yxatning har bir qatorini to'ldiradi (chiziq, foiz yoki "+ Limit") |
+| `LimitSheet.java` | Pastdan chiqadigan limit oynasi (ikkala ekran uchun umumiy) |
+| `AppDetailsActivity.java` | Bitta ilova sahifasi: bugungi vaqt, limit, 7 kunlik diagramma |
+| `ProgressRingView.java` | Doira shaklidagi progress: `Canvas`ga chiziladi, animatsiya bilan |
+| `UsageProgress.java`, `StatusColors.java` | Foizni hisoblaydi va yashil/sariq/qizil rangni tanlaydi |
+| `GoalStore.java` | Kunlik maqsadni saqlaydi |
 | `LimitStore.java`, `LimitRules.java` | Limitlarni saqlaydi va qachon kuchga kirishini hal qiladi |
 | `UsageReader.java`, `UsageCalculator.java` | Foydalanish vaqtini kunlarga bo'lib hisoblaydi |
 | `BlockerService.java` | Fonda ishlaydi va limiti tugagan ilovani to'sadi |
@@ -65,7 +77,7 @@ Android 11+ da ilovalar ro'yxatini ko'rish uchun manifestda `<queries>` ishlatil
 | `WeekChartView.java` | Ustunli diagramma: kutubxonasiz, `Canvas`ga o'zimiz chizamiz |
 | `StatsAppAdapter.java` | Tanlangan kunning ilovalari ro'yxati |
 | `AppRepository.java` | Ilovalar ro'yxatini yuklaydi (ikkala ekran uchun umumiy) |
-| `TimeText.java` | Daqiqalarni "1 soat 15 daqiqa" ko'rinishiga keltiradi |
+| `TimeText.java`, `DayNames.java` | "1 soat 15 daqiqa", "Bugun, 23-dekabr" kabi matnlar |
 
 ## Testlar
 
