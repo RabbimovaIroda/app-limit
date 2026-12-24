@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#3F51B5" />
-</shape>
+<!-- Ikonka foni (app-limit-icon.svg dan) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1536"
+    android:viewportHeight="1536">
+    <!-- Ko'k fon: chap-tepadan o'ng-pastga gradient -->
+    <path android:pathData="M0,0h1536v1536h-1536z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="256" android:startY="256"
+                android:endX="1280" android:endY="1280">
+                <item android:offset="0" android:color="#FF6A85FF" />
+                <item android:offset="1" android:color="#FF2B3FD8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Chap-tepadagi yengil yorug'lik -->
+    <path android:pathData="M0,0h1536v1536h-1536z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="512" android:centerY="461"
+                android:gradientRadius="819">
+                <item android:offset="0" android:color="#47FFFFFF" />
+                <item android:offset="1" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

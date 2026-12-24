@@ -86,4 +86,238 @@
     <string name="hour_chart_description">Soatlar bo\'yicha: %1$s</string>
     <string name="hour_range">%1$02d:00</string>
     <string name="stat_row_description">%1$s, %2$s</string>
+    <!-- Pastki navigatsiya -->
+    <string name="nav_blocking">Bloklash</string>
+    <string name="nav_strict">Strict Mode</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Tezkor bloklash -->
+    <string name="quick_block_title">Tezkor bloklash</string>
+    <string name="quick_apps_count">%1$d ta ilova</string>
+    <string name="quick_apps_none">Ilova tanlanmagan</string>
+    <string name="quick_apps_action">Bloklanadigan ilovalarni tanlash, hozir %1$s</string>
+    <string name="quick_start">Boshlash</string>
+    <string name="quick_stop">To\'xtatish</string>
+    <string name="quick_timer">Taymer</string>
+    <string name="quick_pomodoro">Pomodoro</string>
+    <string name="quick_idle">Tanlangan ilovalar darhol bloklanadi va siz to\'xtatmaguningizcha yopiq turadi.</string>
+    <string name="quick_active_timer">Bloklash faol · %1$s qoldi</string>
+    <string name="quick_active_manual">Bloklash faol · siz to\'xtatmaguningizcha</string>
+    <string name="quick_started">%1$d ta ilova bloklandi</string>
+    <string name="quick_stopped">Bloklash to\'xtatildi</string>
+    <string name="quick_needs_accessibility">Bloklash ishlashi uchun avval Accessibility ruxsatini yoqing</string>
+    <string name="time_short_hm">%1$d s %2$d d</string>
+    <string name="time_short_m">%1$d d</string>
+    <string name="session_pill_timer">Bloklash tugashiga %1$s</string>
+    <string name="session_pill_manual">Bloklash faol</string>
+    <string name="limits_title">Kunlik limitlar</string>
+
+    <!-- Taymer oynasi -->
+    <string name="timer_title">Necha daqiqaga bloklansin?</string>
+    <string name="timer_hint">%1$d ta ilova vaqt tugaguncha yopiq turadi, keyin o\'zi ochiladi.</string>
+    <string name="timer_start">Taymerni boshlash</string>
+
+    <!-- Ilovalarni tanlash -->
+    <string name="picker_title">Ilovalarni tanlash</string>
+    <string name="picker_search">Ilova qidirish</string>
+    <string name="picker_select_all">Hammasini tanlash</string>
+    <string name="picker_save">Saqlash (%1$d)</string>
+    <string name="picker_note">Telefon va Sozlamalar hech qachon bloklanmaydi, shuning uchun ro\'yxatda yo\'q.</string>
+    <string name="picker_empty">Hech narsa topilmadi</string>
+
+    <!-- To'siq ekrani (tezkor bloklash) -->
+    <string name="session_block_title">Bu ilova bloklangan</string>
+    <string name="session_block_message">%1$s tezkor bloklash orqali yopilgan.</string>
+    <string name="session_block_left">Bloklash tugashiga: %1$s</string>
+    <string name="session_block_manual">Siz bloklashni to\'xtatmaguningizcha</string>
+    <string name="session_block_button">Orqaga qaytish</string>
+
+    <!-- Accessibility: ruxsat nima uchun kerakligi -->
+    <string name="disclosure_title">Accessibility ruxsati nima uchun kerak</string>
+    <string name="disclosure_text">App limit bu ruxsatdan faqat bitta narsa uchun foydalanadi: hozir qaysi ilova ochilganini bilish. Limiti tugagan yoki bloklangan ilova ochilsa, uning ustida to\'siq ekrani ko\'rsatiladi.\n\n• Ekrandagi matnlar, parollar va xabarlar o\'qilmaydi.\n• Hech qanday ma\'lumot telefondan tashqariga yuborilmaydi: ilovada internet ruxsati umuman yo\'q.\n• Ruxsatni istalgan payt Sozlamalarda o\'chirishingiz mumkin.\n\n\"Roziman\"ni bossangiz, Accessibility sozlamalari ochiladi. U yerdan \"%1$s\"ni topib yoqing.</string>
+    <string name="disclosure_agree">Roziman</string>
+
+    <!-- Hali qurilmagan tablar -->
+    <!-- Jadvallar va qoidalar -->
+    <string name="rules_title">Jadvallar</string>
+    <string name="rules_add">+ Qo\'shish</string>
+    <string name="rules_add_description">Yangi jadval yoki ochish limiti qo\'shish</string>
+    <string name="rules_empty">Hali jadval yo\'q. Masalan, ish vaqtida ijtimoiy tarmoqlarni bloklang yoki ilovani kuniga 5 martadan ko\'p ochmaslik qoidasini qo\'ying.</string>
+    <string name="rule_badge_active">Faol</string>
+    <string name="rule_badge_waiting">Kutilmoqda</string>
+    <string name="rule_badge_off">O\'chirilgan</string>
+    <string name="rule_badge_paused">To\'xtatilgan</string>
+    <string name="rule_active_until">%1$s gacha faol</string>
+    <string name="rule_next_start">%1$s %2$s da boshlanadi</string>
+    <string name="rule_paused_until">%1$s gacha to\'xtatilgan</string>
+    <string name="rule_never">Hafta kuni tanlanmagan</string>
+    <string name="rule_opens_left">%1$d/%2$d ochish qoldi</string>
+    <string name="rule_opens_done">Bugungi ochishlar tugadi</string>
+    <string name="rule_apps">%1$d ta ilova</string>
+    <string name="rule_every_day">Har kuni</string>
+    <string name="rule_weekdays">Du–Ju</string>
+    <string name="rule_weekend">Sh–Ya</string>
+    <string name="rule_card_description">%1$s. %2$s. %3$s. %4$s</string>
+    <string name="rule_more">%1$s: qo\'shimcha amallar</string>
+    <string name="rule_edit">Tahrirlash</string>
+    <string name="rule_pause_hour">1 soatga to\'xtatish</string>
+    <string name="rule_pause_today">Bugun oxirigacha to\'xtatish</string>
+    <string name="rule_resume">Qayta yoqish</string>
+    <string name="rule_delete">O\'chirish</string>
+    <string name="rule_delete_confirm">\"%1$s\" o\'chirilsinmi?</string>
+    <string name="tomorrow">Ertaga</string>
+
+    <!-- Qoida tahrirlash ekrani -->
+    <string name="rule_new_title">Yangi qoida</string>
+    <string name="rule_edit_title">Qoidani tahrirlash</string>
+    <string name="rule_type_schedule">Jadval</string>
+    <string name="rule_type_opens">Ochish soni</string>
+    <string name="rule_name_hint">Nomi</string>
+    <string name="rule_name_error">Nom yozing</string>
+    <string name="rule_icon_label">Belgi</string>
+    <string name="rule_apps_label">Ilovalar</string>
+    <string name="rule_apps_choose">Ilovalarni tanlash</string>
+    <string name="rule_apps_error">Kamida bitta ilova tanlang</string>
+    <string name="rule_time_label">Vaqt</string>
+    <string name="rule_start">Boshlanish: %1$s</string>
+    <string name="rule_end">Tugash: %1$s</string>
+    <string name="rule_overnight_note">Tugash vaqti boshlanishdan oldin bo\'lsa, jadval yarim tundan o\'tib ertasi kuni tugaydi. Ikkalasi bir xil bo\'lsa - butun kun.</string>
+    <string name="rule_days_label">Hafta kunlari</string>
+    <string name="rule_days_error">Kamida bitta kun tanlang</string>
+    <string name="rule_opens_label">Kuniga necha marta ochish mumkin</string>
+    <string name="rule_opens_error">1 dan 100 gacha son yozing</string>
+    <string name="rule_opens_note">Ilova har ochilganda hisoblanadi. Bir nechta ilova tanlansa, ochishlar ular uchun umumiy. Hisob har kuni yarim tunda nolga tushadi.</string>
+    <string name="rule_enabled">Yoqilgan</string>
+    <string name="rule_icon_choice">%1$s belgisi</string>
+
+    <!-- To'siq ekrani (jadval va ochish limiti) -->
+    <string name="schedule_block_message">%1$s \"%2$s\" jadvali bo\'yicha yopilgan.</string>
+    <string name="schedule_block_until">%1$s gacha</string>
+    <string name="opens_block_title">Bugungi ochishlar tugadi</string>
+    <string name="opens_block_message">%1$s \"%2$s\" qoidasi bo\'yicha kuniga %3$d marta ochiladi. Ertaga yana ochishingiz mumkin.</string>
+
+    <!-- Pomodoro -->
+    <string name="pomo_title">Pomodoro</string>
+    <string name="pomo_hint">Fokus paytida %1$d ta ilova yopiq, tanaffusda ochiq.</string>
+    <string name="pomo_focus_label">Fokus</string>
+    <string name="pomo_break_label">Tanaffus</string>
+    <string name="pomo_cycles_label">Tsikllar soni</string>
+    <string name="pomo_cycles_minus">Tsikllarni kamaytirish</string>
+    <string name="pomo_cycles_plus">Tsikllarni ko\'paytirish</string>
+    <string name="pomo_cycles_value">%1$d ta tsikl</string>
+    <string name="pomo_total">Jami: %1$s, %2$s gacha</string>
+    <string name="pomo_start">Boshlash</string>
+    <string name="pomo_started">Pomodoro boshlandi: fokus paytida %1$d ta ilova yopiq</string>
+    <string name="pomo_stopped">Pomodoro to\'xtatildi</string>
+    <string name="pomo_notifications_denied">Bildirishnomaga ruxsat berilmadi: bosqich almashganini faqat ilovada ko\'rasiz</string>
+    <string name="quick_pomo_focus">Fokus %1$d/%2$d · %3$s qoldi</string>
+    <string name="quick_pomo_break">Tanaffus %1$d/%2$d · %3$s qoldi. Ilovalar ochiq.</string>
+    <string name="session_pill_focus">Fokus: %1$s qoldi</string>
+    <string name="session_pill_break">Tanaffus: %1$s qoldi</string>
+    <string name="pomo_channel">Pomodoro</string>
+    <string name="pomo_channel_description">Fokus va tanaffus almashganda xabar beradi</string>
+    <string name="pomo_notif_focus_title">Fokus %1$d/%2$d</string>
+    <string name="pomo_notif_focus_text">Diqqatni jamlang: %1$d ta ilova yopiq. Keyin %2$d daqiqa tanaffus.</string>
+    <string name="pomo_notif_focus_last">Oxirgi fokus: %1$d ta ilova yopiq. Keyin pomodoro tugaydi.</string>
+    <string name="pomo_notif_break_title">Tanaffus %1$d/%2$d</string>
+    <string name="pomo_notif_break_text">%1$d daqiqa dam oling. Ilovalar ochiq.</string>
+    <string name="pomo_notif_done_title">Pomodoro tugadi</string>
+    <string name="pomo_notif_done_text">%1$d ta fokus, jami %2$s. Barakalla!</string>
+    <string name="pomo_block_title">Fokus vaqti</string>
+    <string name="pomo_block_message">%1$s fokus davomida yopiq. Tanaffusda ochiladi.</string>
+    <string name="pomo_block_message_last">%1$s fokus davomida yopiq. Pomodoro tugagach ochiladi.</string>
+    <string name="pomo_block_until_break">Tanaffusgacha: %1$s</string>
+    <string name="pomo_block_until_end">Tugashiga: %1$s</string>
+
+    <!-- Strict Mode -->
+    <string name="strict_off">Strict Mode o\'chiq</string>
+    <string name="strict_on">Strict Mode yoqilgan</string>
+    <string name="strict_off_text">Bloklarni to\'xtatish uchun hech narsa so\'ralmaydi.</string>
+    <string name="strict_on_wait">Bloklarni to\'xtatish uchun 5 daqiqa kutish kerak.</string>
+    <string name="strict_on_pin">Bloklarni to\'xtatish uchun PIN kod kerak.</string>
+    <string name="strict_method_label">Qulfni ochish usuli</string>
+    <string name="strict_method_wait">5 daqiqa kutish</string>
+    <string name="strict_method_pin">PIN kod</string>
+    <string name="strict_method_wait_text">To\'xtatish so\'ralganda 5 daqiqa kutasiz, keyin 5 daqiqa davomida o\'zgartirish mumkin. Bu vaqt ichida qaror ko\'pincha o\'zgaradi.</string>
+    <string name="strict_method_pin_text">PIN kodni boshqa odamga (masalan, do\'stingizga) qo\'ydiring - shunda bloklarni faqat u ocha oladi.</string>
+    <string name="strict_enable">Strict Mode\'ni yoqish</string>
+    <string name="strict_disable">Strict Mode\'ni o\'chirish</string>
+    <string name="strict_enabled">Strict Mode yoqildi</string>
+    <string name="strict_disabled">Strict Mode o\'chirildi</string>
+    <string name="strict_wait_status_pending">Bekor qilish %1$s dan keyin ochiladi</string>
+    <string name="strict_wait_status_open">Bekor qilish ochiq: yana %1$s</string>
+    <string name="strict_protects_label">Nimalar himoyalanadi</string>
+    <string name="strict_protects">• Tezkor bloklash va pomodoroni to\'xtatish\n• Jadval va ochish limitlarini to\'xtatish, tahrirlash, o\'chirish\n• Kunlik limitni oshirish yoki olib tashlash\n• Strict Mode\'ni o\'chirish\n\nYangi blok qo\'shish yoki limitni kamaytirish har doim erkin.</string>
+    <string name="strict_soft_label">Bu yumshoq himoya</string>
+    <string name="strict_soft_text">Ilova Device Admin huquqini so\'ramaydi. Shuning uchun telefon sozlamalaridan Accessibility ruxsatini o\'chirish yoki ilovani o\'chirib tashlash baribir mumkin. Strict Mode shoshilinch qarorni sekinlashtirish uchun.</string>
+    <string name="strict_ok">Yaxshi</string>
+    <string name="strict_wait_title">Biroz kuting</string>
+    <string name="strict_wait_text">Strict Mode yoqilgan. Bu amal 5 daqiqadan keyin ochiladi - shu vaqt ichida fikringiz o\'zgarishi mumkin. So\'rov yuborilsinmi?</string>
+    <string name="strict_wait_request">So\'rov yuborish</string>
+    <string name="strict_wait_no">Kerak emas</string>
+    <string name="strict_wait_requested">So\'rov yuborildi. 5 daqiqadan keyin qayta bosing.</string>
+    <string name="strict_wait_pending_title">Kutish davom etmoqda</string>
+    <string name="strict_wait_pending_text">Bu amal %1$s dan keyin (%2$s da) ochiladi. Keyin 5 daqiqa davomida bloklarni o\'zgartirishingiz mumkin.</string>
+    <string name="strict_wait_cancel">So\'rovni bekor qilish</string>
+    <string name="strict_pin_title">PIN kodni kiriting</string>
+    <string name="strict_pin_text">Strict Mode yoqilgan. Davom etish uchun PIN kerak.</string>
+    <string name="strict_pin_hint">PIN kod (4–6 raqam)</string>
+    <string name="strict_pin_repeat_hint">PINni takrorlang</string>
+    <string name="strict_pin_confirm">Tasdiqlash</string>
+    <string name="strict_pin_wrong">PIN noto\'g\'ri</string>
+    <string name="strict_pin_locked">Juda ko\'p urinish. %1$s dan keyin qayta urining.</string>
+    <string name="strict_pin_forgot">PINni unutdim</string>
+    <string name="strict_forgot_text">PINsiz 30 daqiqa kutishingiz kerak. Keyin 5 daqiqa davomida bloklarni o\'zgartirish yoki Strict Mode\'ni o\'chirish mumkin.</string>
+    <string name="strict_forgot_requested">So\'rov yuborildi. 30 daqiqadan keyin qayta bosing.</string>
+    <string name="strict_pin_new_title">Yangi PIN kod</string>
+    <string name="strict_pin_new_text">Bu PIN bloklarni to\'xtatish va Strict Mode\'ni o\'chirish uchun so\'raladi.</string>
+    <string name="strict_pin_format">4 dan 6 gacha raqam kiriting</string>
+    <string name="strict_pin_mismatch">PINlar bir xil emas</string>
+    <string name="quick_stop_strict">To\'xtatish (Strict Mode: tasdiq kerak)</string>
+
+    <!-- Insights -->
+    <string name="insights_today">Bugun</string>
+    <string name="insights_sessions">Seanslar</string>
+    <string name="insights_focus">Fokus vaqti</string>
+    <string name="insights_longest">Eng uzuni</string>
+    <string name="insights_sessions_description">Bugun %1$d ta bloklash seansi</string>
+    <string name="insights_focus_description">Bugungi fokus vaqti: %1$s</string>
+    <string name="insights_longest_description">Eng uzun seans: %1$s</string>
+    <string name="insights_split">Tezkor bloklash: %1$s · Pomodoro: %2$s</string>
+    <string name="insights_week">So\'nggi 7 kun</string>
+    <string name="insights_week_total">Jami fokus: %1$s</string>
+    <string name="insights_week_average">Kuniga o\'rtacha %1$s · %2$d ta seans</string>
+    <string name="insights_chart_description">Kunlik fokus vaqti. %1$s</string>
+    <string name="insights_legend_quick">Tezkor bloklash</string>
+    <string name="insights_legend_pomodoro">Pomodoro</string>
+    <string name="insights_empty">Hali seans yo\'q. Tezkor bloklash yoki Pomodoro\'ni boshlang - fokus vaqtingiz shu yerda ko\'rinadi.</string>
+    <string name="insights_screen">Ekran vaqti</string>
+    <string name="insights_screen_today">Bugun telefonda: %1$s</string>
+    <string name="insights_screen_unknown">Ekran vaqtini ko\'rish uchun Usage Access ruxsati kerak.</string>
+    <string name="insights_open_stats">Batafsil statistika</string>
+
+    <!-- Profil -->
+    <string name="profile_permissions">Ruxsatlar</string>
+    <string name="profile_usage">Foydalanish statistikasi</string>
+    <string name="profile_usage_reason">Ekran vaqti va kunlik limitlar uchun</string>
+    <string name="profile_accessibility">Accessibility</string>
+    <string name="profile_accessibility_reason">Ilovalarni to\'sish uchun</string>
+    <string name="profile_notifications">Bildirishnomalar</string>
+    <string name="profile_notifications_reason">Pomodoro bosqichlari haqida xabar uchun</string>
+    <string name="profile_battery">Batareya cheklovisiz</string>
+    <string name="profile_battery_reason">Jadvallar va taymer kechikmasligi uchun</string>
+    <string name="profile_granted">✓ Berilgan</string>
+    <string name="profile_required">Kerak</string>
+    <string name="profile_recommended">Tavsiya etiladi</string>
+    <string name="profile_allow">Sozlash</string>
+    <string name="profile_allow_description">%1$s ruxsatini sozlash</string>
+    <string name="profile_row_description">%1$s. %2$s. %3$s</string>
+    <string name="profile_goal_hint">Bosh ekrandagi halqa shu maqsadga nisbatan to\'ladi</string>
+    <string name="profile_goal_change">O\'zgartirish</string>
+    <string name="profile_goal_change_description">Kunlik maqsadni o\'zgartirish</string>
+    <string name="profile_about">Ilova haqida</string>
+    <string name="profile_version">%1$s · versiya %2$s (%3$d)</string>
+    <string name="profile_privacy">Ilovada internet ruxsati yo\'q: limitlar, jadvallar va statistika faqat shu telefonda saqlanadi va hech qayerga yuborilmaydi.</string>
+    <string name="profile_source">Manba kodi: github.com/RabbimovaIroda/app-limit</string>
 </resources>

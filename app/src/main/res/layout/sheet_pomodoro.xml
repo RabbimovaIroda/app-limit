@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pomodoro oynasi: fokus, tanaffus va tsikllar soni -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="24dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/pomo_title"
+        android:textAppearance="@style/TextAppearance.App.Body.Bold"
+        android:textSize="20sp"
+        tools:targetApi="p" />
+
+    <TextView
+        android:id="@+id/pomoHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textAppearance="@style/TextAppearance.App.Subtitle"
+        tools:text="Fokus paytida 3 ta ilova yopiq, tanaffusda ochiq." />
+
+    <TextView
+        style="@style/Widget.App.EditorLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/pomo_focus_label" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/pomoFocus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:selectionRequired="true"
+        app:singleSelection="true" />
+
+    <TextView
+        style="@style/Widget.App.EditorLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/pomo_break_label" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/pomoBreak"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:selectionRequired="true"
+        app:singleSelection="true" />
+
+    <TextView
+        style="@style/Widget.App.EditorLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/pomo_cycles_label" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/pomoMinus"
+            style="@style/Widget.Material3.Button.TonalButton.Icon"
+            android:layout_width="56dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/pomo_cycles_minus"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:padding="0dp"
+            app:icon="@drawable/ic_remove"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp" />
+
+        <TextView
+            android:id="@+id/pomoCycles"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.App.Body.Bold"
+            android:textSize="18sp"
+            tools:text="4 ta tsikl" />
+
+        <Button
+            android:id="@+id/pomoPlus"
+            style="@style/Widget.Material3.Button.TonalButton.Icon"
+            android:layout_width="56dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/pomo_cycles_plus"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:padding="0dp"
+            app:icon="@drawable/ic_add"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/pomoTotal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.App.Subtitle"
+        tools:text="Jami: 1 soat 55 daqiqa, 13:47 gacha" />
+
+    <Button
+        android:id="@+id/pomoStart"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/pomo_start"
+        app:icon="@drawable/ic_play" />
+
+</LinearLayout>

@@ -9,6 +9,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -19,6 +21,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.divider.MaterialDividerItemDecoration;
@@ -38,6 +41,11 @@ public class MainActivity extends AppCompatActivity {
     private UsageReader usageReader;
     private AppListAdapter adapter;
     private boolean hasUsage;
+    private QuickBlockPanel quickBlock;
+    private RulesPanel rulesPanel;
+    private StrictPanel strictPanel;
+    private InsightsPanel insightsPanel;
+    private ProfilePanel profilePanel;
 
     // Og'ir ishni ekranni qotirmasdan bajaradigan fon oqimi.
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -50,13 +58,21 @@ public class MainActivity extends AppCompatActivity {
         SystemBars.updateIcons(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            // Pastki chekka: pastki navigatsiya o'zi hisobga oladi.
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
             return insets;
         });
 
         limitStore = new LimitStore(this);
         goalStore = new GoalStore(this);
         usageReader = new UsageReader(this);
+        quickBlock = new QuickBlockPanel(this);
+        rulesPanel = new RulesPanel(this);
+        strictPanel = new StrictPanel(this, findViewById(R.id.tabStrict), quickBlock::refresh);
+        insightsPanel = new InsightsPanel(this, findViewById(R.id.tabInsights), this::openStats);
+        profilePanel = new ProfilePanel(this, findViewById(R.id.tabProfile),
+                this::showAccessibilityDisclosure, this::showGoalDialog);
+        setUpTabs();
 
         // Nav bar: orqaga strelka (tizimning "Orqaga"si bilan bir xil) va "⋮" menyu.
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
@@ -112,6 +128,11 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         boolean allowed = usageReader.hasPermission();
         updatePermissionPanel(allowed);
+        quickBlock.onResume();
+        rulesPanel.onResume();
+        strictPanel.onResume();
+        insightsPanel.refresh();
+        profilePanel.refresh();
 
         // Fon oqimi bitta, shuning uchun bu ish ilovalar ro'yxati yuklangandan keyin bajariladi.
         executor.execute(() -> {
@@ -122,6 +143,72 @@ public class MainActivity extends AppCompatActivity {
                 updateSummary();
             });
         });
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        quickBlock.onPause();
+        rulesPanel.onPause();
+        strictPanel.onPause();
+    }
+
+    /** Pastki navigatsiya: 4 ta tab. "Insights" va "Profil" keyingi bosqichlarda. */
+    private void setUpTabs() {
+
+        BottomNavigationView nav = findViewById(R.id.bottomNav);
+        // "Bloklash"dan boshqa tabda "Orqaga" bosilsa, "Bloklash"ga qaytadi.
+        OnBackPressedCallback backToBlocking = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                nav.setSelectedItemId(R.id.nav_blocking);
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, backToBlocking);
+        this.backToBlocking = backToBlocking;
+        nav.setOnItemSelectedListener(item -> {
+            showTab(item.getItemId());
+            return true;
+        });
+    }
+
+    private OnBackPressedCallback backToBlocking;
+
+    private void showTab(int id) {
+        findViewById(R.id.tabBlocking).setVisibility(id == R.id.nav_blocking ? View.VISIBLE : View.GONE);
+        findViewById(R.id.tabStrict).setVisibility(id == R.id.nav_strict ? View.VISIBLE : View.GONE);
+        findViewById(R.id.tabInsights).setVisibility(id == R.id.nav_insights ? View.VISIBLE : View.GONE);
+        findViewById(R.id.tabProfile).setVisibility(id == R.id.nav_profile ? View.VISIBLE : View.GONE);
+        backToBlocking.setEnabled(id != R.id.nav_blocking);
+        if (id == R.id.nav_insights) {
+            insightsPanel.refresh(); // Boshqa tabda seans boshlangan bo'lishi mumkin.
+        }
+        if (id == R.id.nav_profile) {
+            profilePanel.refresh(); // Ruxsat holati o'zgargan bo'lishi mumkin.
+        }
+    }
+
+    // Ekran qayta yaratilganda (masalan, qorong'i rejimga o'tganda) tanlangan tab
+    // tiklanadi, lekin uning mazmunini ham ko'rsatish kerak.
+    @Override
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        BottomNavigationView nav = findViewById(R.id.bottomNav);
+        showTab(nav.getSelectedItemId());
+    }
+
+    /**
+     * Accessibility sozlamalarini ochishdan oldin ruxsat nima uchun kerakligini
+     * aniq tushuntiradi (Google Play talabi ham shu).
+     */
+    private void showAccessibilityDisclosure() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.disclosure_title)
+                .setMessage(getString(R.string.disclosure_text, getString(R.string.app_name)))
+                .setPositiveButton(R.string.disclosure_agree, (dialog, which) ->
+                        startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     @Override
@@ -149,6 +236,7 @@ public class MainActivity extends AppCompatActivity {
     /** "Bugun jami" kartasi: doira, daqiqalar va holat matni. */
     private void updateSummary() {
         View card = findViewById(R.id.summaryCard);
+        insightsPanel.setScreenTime(hasUsage ? adapter.getTotalMillis() : -1);
         if (!hasUsage) {
             card.setVisibility(View.GONE);
             return;
@@ -196,8 +284,13 @@ public class MainActivity extends AppCompatActivity {
 
         TextView permissionText = findViewById(R.id.permissionText);
         permissionText.setText(getString(text, getString(R.string.app_name)));
-        findViewById(R.id.permissionButton).setOnClickListener(v ->
-                startActivity(new Intent(settingsPage)));
+        findViewById(R.id.permissionButton).setOnClickListener(v -> {
+            if (usageAllowed) {
+                showAccessibilityDisclosure();
+            } else {
+                startActivity(new Intent(settingsPage));
+            }
+        });
         panel.setVisibility(View.VISIBLE);
     }
 
@@ -219,6 +312,7 @@ public class MainActivity extends AppCompatActivity {
                 .setSingleChoiceItems(labels, selected, (dialog, which) -> {
                     goalStore.setGoalMinutes(GOAL_CHOICES[which]);
                     updateSummary();
+                    profilePanel.refresh();
                     dialog.dismiss();
                 })
                 .setNegativeButton(R.string.cancel, null)

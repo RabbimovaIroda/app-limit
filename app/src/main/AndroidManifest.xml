@@ -8,10 +8,25 @@
         tools:ignore="ProtectedPermissions" />
 
     <!-- Android 11+: ishga tushirish ikonkasi bor ilovalarni ko'rishga so'rov -->
+    <!-- Telefon qayta yoqilganda jadvallarni qayta rejalashtirish uchun -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Pomodoro: bosqich almashganda xabar berish -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Pomodoro taymeri aniq vaqtda ishlashi uchun (Android 12 da o'zi beriladi, 13+ da USE_EXACT_ALARM) -->
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Bosh ekran (launcher) ilovasi: ochishlarni to'g'ri sanash uchun -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
         </intent>
     </queries>
 
@@ -36,6 +51,12 @@
         </activity>
 
         <activity
+            android:name=".AppPickerActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".AppDetailsActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
@@ -52,6 +73,28 @@
             android:launchMode="singleTask"
             android:noHistory="true"
             android:taskAffinity="" />
+
+        <activity
+            android:name=".RuleEditorActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Jadval budilnigi; telefon yoqilganda va soat o'zgarganda qayta rejalashtiradi -->
+        <receiver
+            android:name=".RuleAlarms"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".PomodoroAlarm"
+            android:exported="false" />
 
         <service
             android:name=".BlockerService"

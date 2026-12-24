@@ -21,215 +21,408 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
+
         <!-- Butun sahifa birga aylanadi -->
+        <!-- "Bloklash" tabi: tezkor bloklash va kunlik limitlar -->
         <androidx.core.widget.NestedScrollView
+            android:id="@+id/tabBlocking"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <!-- Ruxsat banneri yo'qolganda shu ustun animatsiya qiladi -->
+        <!-- Ruxsat banneri yo'qolganda shu ustun animatsiya qiladi -->
+        <LinearLayout
+            android:id="@+id/contentColumn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- Faol sessiya: qolgan vaqt (tepada) -->
             <LinearLayout
-                android:id="@+id/contentColumn"
+                android:id="@+id/sessionPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_badge"
+                android:backgroundTint="@color/brand_card"
+                android:gravity="center_vertical"
+                android:minHeight="36dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <com.example.myapplication.ProgressRingView
+                    android:id="@+id/sessionRing"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/sessionPillText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textAppearance="@style/TextAppearance.App.Body.Bold"
+                    tools:text="2 s 10 d" />
+
+            </LinearLayout>
+
+            <!-- 2. Katta sarlavha -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="16dp"
-                android:paddingBottom="24dp">
+                android:layout_marginBottom="16dp"
+                android:accessibilityHeading="true"
+                android:paddingHorizontal="4dp"
+                android:text="@string/app_name"
+                android:textAppearance="@style/TextAppearance.App.LargeTitle"
+                tools:targetApi="p" />
 
-                <!-- 2. Katta sarlavha -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:accessibilityHeading="true"
-                    android:paddingHorizontal="4dp"
-                    android:text="@string/app_name"
-                    android:textAppearance="@style/TextAppearance.App.LargeTitle"
-                    tools:targetApi="p" />
+            <!-- Tezkor bloklash kartasi -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/quickBlockCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/brand_card"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
 
-                <!-- 3. "Bugun jami" kartasi. Foydalanish ruxsati bo'lmasa yashiriladi. -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/summaryCard"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:visibility="gone"
-                    app:cardBackgroundColor="@color/brand_card"
-                    app:cardCornerRadius="22dp"
-                    app:cardElevation="2dp"
-                    app:strokeWidth="0dp"
-                    tools:visibility="visible">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:baselineAligned="false"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:padding="16dp">
-
-                        <!-- Chapda: doira va uning markazida daqiqalar -->
-                        <FrameLayout
-                            android:layout_width="96dp"
-                            android:layout_height="96dp"
-                            android:importantForAccessibility="noHideDescendants">
-
-                            <com.example.myapplication.ProgressRingView
-                                android:id="@+id/progressRing"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent" />
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:gravity="center_horizontal"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:id="@+id/ringMinutes"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="@style/TextAppearance.App.Body.Bold"
-                                    android:textSize="24sp"
-                                    tools:text="42" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/ring_unit"
-                                    android:textAppearance="@style/TextAppearance.App.Subtitle" />
-
-                            </LinearLayout>
-
-                        </FrameLayout>
-
-                        <!-- O'ngda: label, holat matni va havola -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="16dp"
-                            android:layout_weight="1"
-                            android:importantForAccessibility="noHideDescendants"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/total_today"
-                                android:textAppearance="@style/TextAppearance.App.SectionLabel" />
-
-                            <TextView
-                                android:id="@+id/summaryStatus"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:maxLines="3"
-                                android:textAppearance="@style/TextAppearance.App.Body"
-                                tools:text="Maqsadning 35%i ishlatildi · 1 soat 18 daqiqa qoldi" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="@string/stats_link"
-                                android:textAppearance="@style/TextAppearance.App.Body.Bold"
-                                android:textColor="?attr/colorPrimary" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- 4. Ruxsat banneri: faqat ruxsat yetishmasa ko'rinadi -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/permissionPanel"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:visibility="gone"
-                    app:cardBackgroundColor="@color/brand_card"
-                    app:cardCornerRadius="22dp"
-                    app:cardElevation="2dp"
-                    app:strokeWidth="0dp"
-                    tools:visibility="visible">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <!-- Chapdagi qalqon belgisi matnning bir qismi (drawableStart) -->
-                        <TextView
-                            android:id="@+id/permissionText"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:drawablePadding="12dp"
-                            android:textAppearance="@style/TextAppearance.App.Body"
-                            app:drawableStartCompat="@drawable/ic_shield"
-                            tools:text="@string/accessibility_text" />
-
-                        <Button
-                            android:id="@+id/permissionButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="36dp"
-                            android:layout_marginTop="12dp"
-                            android:text="@string/permission_button" />
-
-                    </LinearLayout>
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- 5. "ILOVALAR" sarlavhasi va soni -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="4dp">
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:accessibilityHeading="true"
+                            android:text="@string/quick_block_title"
+                            android:textAppearance="@style/TextAppearance.App.Body.Bold"
+                            android:textSize="20sp"
+                            tools:targetApi="p" />
+
+                        <!-- Tanlangan ilovalar soni: bosilsa tanlash ekrani ochiladi -->
+                        <Button
+                            android:id="@+id/quickAppsButton"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="44dp"
+                            app:icon="@drawable/ic_apps"
+                            app:iconSize="18dp"
+                            tools:text="3 ta ilova" />
+
+                    </LinearLayout>
 
                     <TextView
-                        android:layout_width="0dp"
+                        android:id="@+id/quickStatus"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:accessibilityHeading="true"
-                        android:text="@string/apps_title"
-                        android:textAppearance="@style/TextAppearance.App.SectionLabel"
-                        tools:targetApi="p" />
-
-                    <TextView
-                        android:id="@+id/appCount"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:textAppearance="@style/TextAppearance.App.Subtitle"
-                        tools:text="20 ta" />
+                        tools:text="@string/quick_idle" />
+
+                    <!-- Katta "Boshlash" / "To'xtatish" tugmasi -->
+                    <Button
+                        android:id="@+id/quickStartButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/quick_start"
+                        android:textSize="17sp"
+                        app:icon="@drawable/ic_play"
+                        app:iconGravity="textStart" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/quickTimerButton"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:text="@string/quick_timer"
+                            app:icon="@drawable/ic_timer"
+                            app:iconGravity="textStart" />
+
+                        <Button
+                            android:id="@+id/quickPomodoroButton"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:text="@string/quick_pomodoro"
+                            app:icon="@drawable/ic_pomodoro"
+                            app:iconGravity="textStart" />
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
-                <!-- 6. Ilovalar ro'yxati kartasi -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Jadvallar va ochish limitlari -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp"
+                tools:ignore="RtlSymmetry">
+
+                <TextView
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    app:cardBackgroundColor="@color/brand_card"
-                    app:cardCornerRadius="22dp"
-                    app:cardElevation="2dp"
-                    app:strokeWidth="0dp">
+                    android:layout_weight="1"
+                    android:accessibilityHeading="true"
+                    android:text="@string/rules_title"
+                    android:textAppearance="@style/TextAppearance.App.Body.Bold"
+                    android:textSize="20sp"
+                    tools:targetApi="p" />
 
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/appList"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:nestedScrollingEnabled="false"
-                        tools:itemCount="4"
-                        tools:listitem="@layout/item_app" />
-
-                </com.google.android.material.card.MaterialCardView>
+                <Button
+                    android:id="@+id/rulesAdd"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/rules_add_description"
+                    android:minHeight="44dp"
+                    android:text="@string/rules_add" />
 
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rulesList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/rulesEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:paddingHorizontal="4dp"
+                android:text="@string/rules_empty"
+                android:textAppearance="@style/TextAppearance.App.Subtitle" />
+
+            <!-- Ruxsat banneri: faqat ruxsat yetishmasa ko'rinadi -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/permissionPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/brand_card"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Chapdagi qalqon belgisi matnning bir qismi (drawableStart) -->
+                    <TextView
+                        android:id="@+id/permissionText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="12dp"
+                        android:textAppearance="@style/TextAppearance.App.Body"
+                        app:drawableStartCompat="@drawable/ic_shield"
+                        tools:text="@string/accessibility_text" />
+
+                    <Button
+                        android:id="@+id/permissionButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="36dp"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/permission_button" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Kunlik limitlar (avvalgi bosh ekran) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                android:accessibilityHeading="true"
+                android:paddingHorizontal="4dp"
+                android:text="@string/limits_title"
+                android:textAppearance="@style/TextAppearance.App.SectionLabel"
+                tools:targetApi="p" />
+
+
+            <!-- 3. "Bugun jami" kartasi. Foydalanish ruxsati bo'lmasa yashiriladi. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/summaryCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/brand_card"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <!-- Chapda: doira va uning markazida daqiqalar -->
+                    <FrameLayout
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:importantForAccessibility="noHideDescendants">
+
+                        <com.example.myapplication.ProgressRingView
+                            android:id="@+id/progressRing"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/ringMinutes"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.App.Body.Bold"
+                                android:textSize="24sp"
+                                tools:text="42" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/ring_unit"
+                                android:textAppearance="@style/TextAppearance.App.Subtitle" />
+
+                        </LinearLayout>
+
+                    </FrameLayout>
+
+                    <!-- O'ngda: label, holat matni va havola -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:importantForAccessibility="noHideDescendants"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/total_today"
+                            android:textAppearance="@style/TextAppearance.App.SectionLabel" />
+
+                        <TextView
+                            android:id="@+id/summaryStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:maxLines="3"
+                            android:textAppearance="@style/TextAppearance.App.Body"
+                            tools:text="Maqsadning 35%i ishlatildi · 1 soat 18 daqiqa qoldi" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/stats_link"
+                            android:textAppearance="@style/TextAppearance.App.Body.Bold"
+                            android:textColor="?attr/colorPrimary" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 5. "ILOVALAR" sarlavhasi va soni -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:accessibilityHeading="true"
+                    android:text="@string/apps_title"
+                    android:textAppearance="@style/TextAppearance.App.SectionLabel"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:id="@+id/appCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.App.Subtitle"
+                    tools:text="20 ta" />
+
+            </LinearLayout>
+
+            <!-- 6. Ilovalar ro'yxati kartasi -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:cardBackgroundColor="@color/brand_card"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/appList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    tools:itemCount="4"
+                    tools:listitem="@layout/item_app" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
 
         </androidx.core.widget.NestedScrollView>
 
@@ -239,6 +432,30 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center" />
 
+        <!-- Qolgan tablar: keyingi bosqichlarda to'ldiriladi -->
+        <include
+            android:id="@+id/tabStrict"
+            layout="@layout/tab_strict"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/tabInsights"
+            layout="@layout/tab_insights"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/tabProfile"
+            layout="@layout/tab_profile"
+            android:visibility="gone" />
+
     </FrameLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/brand_card"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav" />
 
 </LinearLayout>

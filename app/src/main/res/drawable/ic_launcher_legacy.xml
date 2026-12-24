@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7 uchun ikonka: adaptive ikonkani bilmaydi, shuning uchun aylana shaklida -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <clip-path android:pathData="M512,0a512,512 0 1,1 0,1024a512,512 0 1,1 0,-1024z" />
+    <!-- Ko'k fon: chap-tepadan o'ng-pastga gradient -->
+    <path android:pathData="M0,0h1024v1024h-1024z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0" android:startY="0"
+                android:endX="1024" android:endY="1024">
+                <item android:offset="0" android:color="#FF6A85FF" />
+                <item android:offset="1" android:color="#FF2B3FD8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Chap-tepadagi yengil yorug'lik -->
+    <path android:pathData="M0,0h1024v1024h-1024z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="256" android:centerY="205"
+                android:gradientRadius="819">
+                <item android:offset="0" android:color="#47FFFFFF" />
+                <item android:offset="1" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Och halqa (to'liq doira) -->
+    <path
+        android:pathData="M512,252a260,260 0 1,1 0,520a260,260 0 1,1 0,-520z"
+        android:strokeWidth="72"
+        android:strokeAlpha="0.2"
+        android:strokeColor="#FFFFFF" />
+    <!-- Oq yoy: tepadan soat mili bo'yicha chap tomongacha (3/4 doira) -->
+    <path
+        android:pathData="M512,252A260,260 0 1,1 252,512"
+        android:strokeWidth="72"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Soat millari -->
+    <path
+        android:pathData="M512,512V384M512,512H624"
+        android:strokeWidth="56"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Yoy oxiridagi sariq nuqta -->
+    <path android:pathData="M252,476a36,36 0 1,1 0,72a36,36 0 1,1 0,-72z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="216" android:startY="476"
+                android:endX="288" android:endY="548">
+                <item android:offset="0" android:color="#FFFFC857" />
+                <item android:offset="1" android:color="#FFFF9F0A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

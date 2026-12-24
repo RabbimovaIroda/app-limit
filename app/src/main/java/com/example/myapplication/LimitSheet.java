@@ -69,17 +69,13 @@ class LimitSheet {
                 inputLayout.setError(context.getString(R.string.limit_input_error));
                 return;
             }
-            save(context, store, packageName, minutes);
-            sheet.dismiss();
-            onSaved.run();
+            saveGuarded(context, store, packageName, minutes, sheet, onSaved);
         });
 
         View remove = view.findViewById(R.id.sheetRemove);
         remove.setVisibility(current == LimitStore.NO_LIMIT ? View.GONE : View.VISIBLE);
         remove.setOnClickListener(v -> {
-            save(context, store, packageName, LimitStore.NO_LIMIT);
-            sheet.dismiss();
-            onSaved.run();
+            saveGuarded(context, store, packageName, LimitStore.NO_LIMIT, sheet, onSaved);
         });
 
         // Klaviatura ochilganda oyna yuqoriga suriladi, to'liq ochiq holda ko'rsatiladi.
@@ -98,6 +94,21 @@ class LimitSheet {
             return minutes >= 1 && minutes <= MAX_MINUTES ? minutes : -1;
         } catch (NumberFormatException e) {
             return -1;
+        }
+    }
+
+    /** Limitni yumshatish (oshirish yoki olib tashlash) Strict Mode'da tasdiq talab qiladi. */
+    private static void saveGuarded(Context context, LimitStore store, String packageName, int minutes,
+                                    BottomSheetDialog sheet, Runnable onSaved) {
+        Runnable save = () -> {
+            save(context, store, packageName, minutes);
+            sheet.dismiss();
+            onSaved.run();
+        };
+        if (LimitRules.appliesNow(store.getLimit(packageName), minutes)) {
+            save.run(); // Qattiqroq limit: tasdiq shart emas.
+        } else {
+            StrictGate.run(context, save);
         }
     }
 

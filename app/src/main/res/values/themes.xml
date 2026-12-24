@@ -56,4 +56,17 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">11dp</item>
     </style>
+
+    <!-- Qoida tahrirlash ekranidagi oq kartalar -->
+    <style name="Widget.App.EditorCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/brand_card</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">1dp</item>
+        <item name="android:layout_marginTop">12dp</item>
+    </style>
+
+    <style name="Widget.App.EditorLabel" parent="">
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.SectionLabel</item>
+    </style>
 </resources>
