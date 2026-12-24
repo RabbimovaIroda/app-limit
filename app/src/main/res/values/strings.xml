@@ -22,14 +22,9 @@
     <string name="stats_link">Haftalik statistika ›</string>
     <string name="stats_title">Haftalik statistika</string>
     <string name="back">Orqaga</string>
-    <string name="week_total">7 kunda jami</string>
-    <string name="daily_average">Kunlik o\'rtacha</string>
     <string name="today">Bugun</string>
     <string name="yesterday">Kecha</string>
     <string name="day_title">%1$s, %2$d-%3$s</string>
-    <string name="chart_hint">Boshqa kunni ko\'rish uchun ustunni bosing</string>
-    <string name="top_apps">Eng ko\'p ishlatilganlar</string>
-    <string name="no_usage_day">Bu kuni ilovalar deyarli ishlatilmagan</string>
     <string name="apps_title">Ilovalar</string>
     <string name="apps_count">%1$d ta</string>
     <string name="ring_unit">daq</string>
@@ -64,4 +59,31 @@
     <string name="last_7_days">Oxirgi 7 kun</string>
     <string name="week_total_value">7 kunda jami: %1$s</string>
     <string name="no_limit_set">Limit qo\'yilmagan</string>
+    <!-- Statistika: Hafta / Kun -->
+    <string name="stats_week">Hafta</string>
+    <string name="stats_day">Kun</string>
+    <string name="screen_time">Ekran vaqti</string>
+    <string name="daily_average_label">Kun bo\'yicha o\'rtacha</string>
+    <string name="delta_down">↓ %1$d%%</string>
+    <string name="delta_up">↑ %1$d%%</string>
+    <string name="delta_same">0%</string>
+    <string name="delta_down_description">O\'tgan haftadan %1$d foiz kam</string>
+    <string name="delta_up_description">O\'tgan haftadan %1$d foiz ko\'p</string>
+    <string name="delta_same_description">O\'tgan hafta bilan bir xil</string>
+    <string name="total_screen_time">Jami ekran vaqti</string>
+    <string name="updated_at">Yangilangan: %1$s</string>
+    <string name="tab_most_used">Ko\'p ishlatilgan</string>
+    <string name="tab_categories">Kategoriyalar</string>
+    <string name="category_social">Ijtimoiy tarmoqlar</string>
+    <string name="category_utilities">Utilitalar</string>
+    <string name="category_entertainment">Xarid va ko\'ngilochar</string>
+    <string name="category_other">Boshqa</string>
+    <string name="chart_average">o\'rtacha</string>
+    <string name="axis_minutes">%1$d daq</string>
+    <string name="axis_hours">%1$d s</string>
+    <string name="no_usage_period">Bu davrda ilovalar deyarli ishlatilmagan</string>
+    <string name="week_chart_description">Oxirgi 7 kun, kun bo\'yicha: %1$s</string>
+    <string name="hour_chart_description">Soatlar bo\'yicha: %1$s</string>
+    <string name="hour_range">%1$02d:00</string>
+    <string name="stat_row_description">%1$s, %2$s</string>
 </resources>

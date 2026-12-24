@@ -9,13 +9,13 @@ Telefondagi ilovalarni (masalan, Instagram) kunlik vaqt bilan cheklaydigan shaxs
 
 | Bloklash oynasi | Bloklash, tungi rejim | Haftalik statistika |
 |:---:|:---:|:---:|
-| <img src="screenshots/4-bloklash-kunduzgi.png" width="250" alt="Bugungi limit tugadi oynasi"> | <img src="screenshots/5-bloklash-tungi.png" width="250" alt="Bugungi limit tugadi oynasi tungi rejimda"> | <img src="screenshots/6-statistika.png" width="250" alt="Oxirgi 7 kunning ustunli diagrammasi va eng ko'p ishlatilgan ilovalar"> |
-| Ilova ochilganda shu oyna chiqadi | Yarim tungacha qolgan vaqt ham ko'rinadi | 7 kunlik diagramma va kunning ilovalari |
+| <img src="screenshots/4-bloklash-kunduzgi.png" width="250" alt="Bugungi limit tugadi oynasi"> | <img src="screenshots/5-bloklash-tungi.png" width="250" alt="Bugungi limit tugadi oynasi tungi rejimda"> | <img src="screenshots/6-statistika.png" width="250" alt="Statistika, Hafta: kun bo'yicha o'rtacha, kategoriyalar bo'yicha rangli ustunlar va o'rtacha chiziq"> |
+| Ilova ochilganda shu oyna chiqadi | Yarim tungacha qolgan vaqt ham ko'rinadi | Hafta: rangli ustunlar va o'rtacha |
 
-| Limit oynasi | Ilova sahifasi |
-|:---:|:---:|
-| <img src="screenshots/7-limit-oynasi.png" width="250" alt="Pastdan chiqadigan limit oynasi: 30, 60, 120 tugmalari va daqiqa yozish maydoni"> | <img src="screenshots/8-ilova-tafsiloti.png" width="250" alt="Bitta ilova sahifasi: bugungi vaqt, limit va 7 kunlik diagramma"> |
-| Tayyor variant yoki istalgan daqiqa | Qatorni bossangiz ochiladi |
+| Limit oynasi | Ilova sahifasi | Statistika: Kun |
+|:---:|:---:|:---:|
+| <img src="screenshots/7-limit-oynasi.png" width="250" alt="Pastdan chiqadigan limit oynasi: 30, 60, 120 tugmalari va daqiqa yozish maydoni"> | <img src="screenshots/8-ilova-tafsiloti.png" width="250" alt="Bitta ilova sahifasi: bugungi vaqt, limit va 7 kunlik diagramma"> | <img src="screenshots/9-statistika-kun.png" width="250" alt="Statistika, Kun: 7 kunlik mini diagramma va 24 soatlik diagramma"> |
+| Tayyor variant yoki istalgan daqiqa | Qatorni bossangiz ochiladi | Kun: 7 kun va 24 soat |
 
 Skrinshotlar yangi emulatorda olingan: tarix faqat bir kunlik, shuning uchun diagrammada bitta ustun to'lgan. Ranglarni ko'rsatish uchun Clock, Files va YouTube'ga 1–3 daqiqalik limit qo'yilgan.
 
@@ -32,7 +32,11 @@ Tayyor APK: [Releases](https://github.com/RabbimovaIroda/app-limit/releases/late
 - Limit qo'yilgan ilova ostidagi chiziq va foiz limitning qancha qismi ishlatilganini ko'rsatadi: 60% gacha yashil, 85% gacha sariq, undan keyin qizil.
 - **Ilova sahifasi:** ro'yxatdagi qatorni bossangiz, shu ilovaning bugungi vaqti, limiti va oxirgi 7 kunlik diagrammasi ochiladi. Limitni shu yerdan ham o'zgartirish mumkin.
 - Limit tugagach, ilova ochilganda "Bugungi limit tugadi" oynasi chiqadi. Ilova ochiq turgan paytda vaqt tugasa ham shunday bo'ladi. Oynada ilova ikonkasi va yarim tungacha qolgan vaqt ko'rinadi.
-- **Haftalik statistika:** "Bugun jami" kartasini bossangiz, oxirgi 7 kunning ustunli diagrammasi ochiladi. Haftalik jami va kunlik o'rtacha ko'rsatiladi. Ustunni bossangiz, o'sha kuni eng ko'p ishlatilgan ilovalar chiqadi.
+- **Statistika** ("Bugun jami" kartasini bosing), ikki rejimda:
+  - **Hafta:** kun bo'yicha o'rtacha, o'tgan haftaga nisbatan foiz (yashil - kamaygan, qizil - oshgan), 7 kunlik ustunlar kategoriya ranglarida va yashil punktir o'rtacha chiziq.
+  - **Kun:** tanlangan kunning vaqti, 7 kunlik mini diagramma (bosib boshqa kunni tanlash mumkin) va 24 soatlik diagramma.
+  - Pastda: kategoriyalar bo'yicha vaqt, jami ekran vaqti va "Ko'p ishlatilgan" / "Kategoriyalar" ro'yxatlari.
+  - Kategoriyalar: Ijtimoiy tarmoqlar, Utilitalar, Xarid va ko'ngilochar, Boshqa. Ilova toifasini uning o'zi e'lon qiladi (Android 8+); e'lon qilmaganlari "Boshqa"ga tushadi.
 - Kunduzgi va tungi rejim: ranglar telefon sozlamasiga qarab o'zgaradi.
 - TalkBack har bir qatorni bitta gap qilib o'qiydi ("Camera, bugun 9 daqiqa, kunlik limit 30 daqiqa, 30 foiz ishlatilgan"). "Animatsiyalarni o'chirish" yoqilgan bo'lsa, animatsiyalar ko'rsatilmaydi.
 - Limitni kamaytirish darhol kuchga kiradi. Oshirish yoki olib tashlash esa ertasi kundan ishlaydi: ro'yxatda "ertadan: 120 daqiqa" kabi ko'rinadi.
@@ -73,9 +77,11 @@ Android 11+ da ilovalar ro'yxatini ko'rish uchun manifestda `<queries>` ishlatil
 | `UsageReader.java`, `UsageCalculator.java` | Foydalanish vaqtini kunlarga bo'lib hisoblaydi |
 | `BlockerService.java` | Fonda ishlaydi va limiti tugagan ilovani to'sadi |
 | `BlockActivity.java` | "Bugungi limit tugadi" oynasi |
-| `StatsActivity.java` | Haftalik statistika ekrani |
-| `WeekChartView.java` | Ustunli diagramma: kutubxonasiz, `Canvas`ga o'zimiz chizamiz |
-| `StatsAppAdapter.java` | Tanlangan kunning ilovalari ro'yxati |
+| `StatsActivity.java` | Statistika ekrani: "Hafta" va "Kun" rejimlari |
+| `BarChartView.java` | Statistikadagi rangli ustunli diagrammalar (hafta, mini, 24 soat) |
+| `WeekChartView.java` | Ilova sahifasidagi oddiy 7 kunlik diagramma |
+| `StatsAppAdapter.java` | Statistika ro'yxati: ilovalar yoki kategoriyalar |
+| `AppCategory.java`, `StatsMath.java` | Kategoriyalar, o'rtacha va o'zgarish foizi hisobi |
 | `AppRepository.java` | Ilovalar ro'yxatini yuklaydi (ikkala ekran uchun umumiy) |
 | `TimeText.java`, `DayNames.java` | "1 soat 15 daqiqa", "Bugun, 23-dekabr" kabi matnlar |
 
@@ -89,5 +95,5 @@ Android 11+ da ilovalar ro'yxatini ko'rish uchun manifestda `<queries>` ishlatil
 
 - Ruxsatni o'chirib, ilovani o'chirib tashlab yoki telefon sanasini o'zgartirib, cheklovni chetlab o'tish mumkin. Ilova o'zini nazorat qilish uchun mo'ljallangan, majburlash uchun emas.
 - Kichik oynada (picture-in-picture) ko'rilgan video vaqti hisoblanmaydi.
-- Statistika Android'ning foydalanish tarixidan olinadi. Telefon tarixni qisqaroq saqlasa, eski kunlar 0 bo'lib ko'rinadi. Kunlik o'rtacha ma'lumot bor birinchi kundan boshlab hisoblanadi.
+- Statistika Android'ning foydalanish tarixidan olinadi. Telefon tarixni qisqaroq saqlasa, eski kunlar 0 bo'lib ko'rinadi. Kunlik o'rtacha ma'lumot bor birinchi kundan boshlab hisoblanadi. O'tgan haftaga nisbatan foiz faqat o'tgan hafta ma'lumoti bo'lsa chiqadi.
 - Ba'zi telefonlar (Xiaomi, Huawei, Oppo) fondagi xizmatni o'chirib qo'yishi mumkin. Batafsil: [TESTING.md](TESTING.md).

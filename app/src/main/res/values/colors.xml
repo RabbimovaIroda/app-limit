@@ -23,7 +23,6 @@
     <color name="brand_on_surface_variant">#5B5B60</color>
     <color name="brand_outline">#C7C7CC</color>
     <color name="brand_card">#FFFFFF</color>
-    <color name="brand_card_stroke">#E5E5EA</color>
 
     <!-- Holat ranglari: chiziq uchun (spetsifikatsiya bo'yicha) -->
     <color name="status_green">#34C759</color>
@@ -38,4 +37,9 @@
     <color name="block_gradient_start">#3A5AFF</color>
     <color name="block_gradient_end">#1B2A9E</color>
     <color name="block_text_soft">#D9FFFFFF</color>
+    <!-- Statistika kategoriyalari -->
+    <color name="cat_social">#3A5AFF</color>
+    <color name="cat_utilities">#00B4B8</color>
+    <color name="cat_entertainment">#FF9F0A</color>
+    <color name="cat_other">#C7C7CC</color>
 </resources>

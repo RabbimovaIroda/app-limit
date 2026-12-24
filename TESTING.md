@@ -34,8 +34,12 @@ Accessibility tugmasi bosilmasa: Sozlamalar → Ilovalar → App limit → ⋮ �
 | ⋮ → Kunlik maqsad → 1 soat | Doira to'la boshlaydi, "Maqsadning N%i ishlatildi" yoziladi |
 | Ro'yxatdagi qatorni bosing | Ilova sahifasi: bugungi vaqt, limit va 7 kunlik diagramma |
 | "Bugun jami" kartasini bosing | "Haftalik statistika" ekrani ochiladi |
-| "Bugun" ustuni ostidagi vaqt | Bosh ekrandagi "Bugun jami" bilan bir xil |
-| Kechagi ustunni bosing | Sarlavha "Kecha, ..." bo'ladi, pastda kechagi ilovalar chiqadi |
+| Tepada | Telefoningiz nomi, "Hafta" tanlangan |
+| "Kun"ni bosing | "Bugun, ..." vaqti bosh ekrandagi "Bugun jami" bilan bir xil; 24 soatlik diagramma |
+| Mini diagrammada kechagi ustunni bosing | Sarlavha "Kecha, ..." bo'ladi, pastda kechagi ilovalar chiqadi |
+| Haftalik ustunni bosing | O'sha kunning "Kun" ko'rinishi ochiladi |
+| "Kategoriyalar" tabi | Rangli doirachalar bilan guruhlar, ko'pdan kamga |
+| 8 kundan keyin | "Hafta"da o'tgan haftaga nisbatan foiz chiqadi |
 | Bir necha kun foydalangandan keyin | Har bir kunning ustuni o'z balandligida, o'rtacha mantiqan to'g'ri |
 | Orqaga strelkasi | Bosh ekranga qaytadi |
 

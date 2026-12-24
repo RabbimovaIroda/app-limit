@@ -67,6 +67,32 @@ public class UsageReader {
         return days;
     }
 
+    /** Bitta kunning 24 soati: har bir soatda qaysi ilova qancha ishlatilgan. */
+    List<DayStats> readHours(long dayStart) {
+        long[] bounds = new long[25]; // 24 ta soat boshi va keyingi kunning boshi
+        Calendar hour = Calendar.getInstance();
+        for (int h = 0; h < 24; h++) {
+            hour.setTimeInMillis(dayStart);
+            hour.set(Calendar.HOUR_OF_DAY, h);
+            bounds[h] = hour.getTimeInMillis();
+        }
+        hour.setTimeInMillis(dayStart);
+        hour.add(Calendar.DAY_OF_MONTH, 1);
+        bounds[24] = hour.getTimeInMillis();
+
+        long end = Math.min(System.currentTimeMillis(), bounds[24]);
+        UsageCalculator calculator = new UsageCalculator(bounds);
+        boolean ok = readEvents(calculator, dayStart - LOOK_BACK, end);
+        List<Map<String, Long>> totals = ok ? calculator.finishDays(end) : null;
+
+        List<DayStats> hours = new ArrayList<>();
+        for (int h = 0; h < 24; h++) {
+            hours.add(new DayStats(bounds[h],
+                    totals == null ? Collections.emptyMap() : totals.get(h)));
+        }
+        return hours;
+    }
+
     /** Tizim jurnalidagi hodisalarni hisoblagichga beradi. Jurnal yopiq bo'lsa false. */
     private boolean readEvents(UsageCalculator calculator, long from, long to) {
         UsageStatsManager manager = context.getSystemService(UsageStatsManager.class);

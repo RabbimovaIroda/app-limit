@@ -20,7 +20,6 @@
     <color name="brand_on_surface_variant">#AEAEB2</color>
     <color name="brand_outline">#48484A</color>
     <color name="brand_card">#1C1C1E</color>
-    <color name="brand_card_stroke">#2C2C2E</color>
 
     <color name="status_green">#30D158</color>
     <color name="status_amber">#FFD60A</color>
@@ -31,4 +30,8 @@
 
     <color name="block_gradient_start">#2A3FB8</color>
     <color name="block_gradient_end">#0A0F33</color>
+    <color name="cat_social">#7A8CFF</color>
+    <color name="cat_utilities">#00B4B8</color>
+    <color name="cat_entertainment">#FF9F0A</color>
+    <color name="cat_other">#8E8E93</color>
 </resources>

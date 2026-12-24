@@ -8,189 +8,265 @@
     android:orientation="vertical"
     tools:context=".StatsActivity">
 
+    <!-- 1. Nav bar: orqaga strelka va markazda qurilma nomi -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         app:navigationContentDescription="@string/back"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="@string/stats_title" />
+        app:titleCentered="true"
+        app:titleTextAppearance="@style/TextAppearance.App.Body.Bold"
+        tools:title="Pixel 8" />
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <ProgressBar
-            android:id="@+id/statsProgress"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center" />
-
-        <!-- Hamma narsa bitta aylanadigan sahifada -->
         <androidx.core.widget.NestedScrollView
             android:id="@+id/statsContent"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:visibility="gone"
-            tools:visibility="visible">
+            android:visibility="invisible">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingHorizontal="16dp"
-                android:paddingBottom="16dp">
+                android:paddingBottom="24dp">
 
-                <!-- Haftalik jami va kunlik o'rtacha -->
+                <!-- 2. Hafta / Kun almashtirgichi -->
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/modeToggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    app:checkedButton="@id/modeWeek"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <Button
+                        android:id="@+id/modeWeek"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/stats_week" />
+
+                    <Button
+                        android:id="@+id/modeDay"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/stats_day" />
+
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <!-- 3. Bo'lim nomi -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:accessibilityHeading="true"
+                    android:paddingHorizontal="4dp"
+                    android:text="@string/screen_time"
+                    android:textAppearance="@style/TextAppearance.App.SectionLabel"
+                    tools:targetApi="p" />
+
+                <!-- 4. Hero karta -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="?attr/colorPrimaryContainer"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="0dp"
+                    android:layout_marginTop="8dp"
+                    app:cardBackgroundColor="@color/brand_card"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="2dp"
                     app:strokeWidth="0dp">
 
                     <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:baselineAligned="false"
-                        android:orientation="horizontal"
-                        android:padding="20dp">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/week_total"
-                                android:textAppearance="?attr/textAppearanceLabelLarge"
-                                android:textColor="?attr/colorOnPrimaryContainer" />
-
-                            <TextView
-                                android:id="@+id/weekTotal"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:textAppearance="?attr/textAppearanceTitleLarge"
-                                android:textColor="?attr/colorOnPrimaryContainer"
-                                tools:text="8 soat 40 daqiqa" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/daily_average"
-                                android:textAppearance="?attr/textAppearanceLabelLarge"
-                                android:textColor="?attr/colorOnPrimaryContainer" />
-
-                            <TextView
-                                android:id="@+id/dailyAverage"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:textAppearance="?attr/textAppearanceTitleLarge"
-                                android:textColor="?attr/colorOnPrimaryContainer"
-                                tools:text="1 soat 14 daqiqa" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Diagramma va tanlangan kun -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    app:cardBackgroundColor="@color/brand_card"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="@color/brand_card_stroke"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
+                        android:id="@+id/heroColumn"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="16dp">
 
                         <TextView
-                            android:id="@+id/dayTitle"
+                            android:id="@+id/heroLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textAppearance="?attr/textAppearanceLabelLarge"
-                            android:textColor="?attr/colorOnSurfaceVariant"
-                            tools:text="Bugun, 23-dekabr" />
+                            android:textAppearance="@style/TextAppearance.App.Subtitle"
+                            tools:text="@string/daily_average_label" />
 
-                        <TextView
-                            android:id="@+id/dayTotal"
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                            tools:text="1 soat 5 daqiqa" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <com.example.myapplication.WeekChartView
+                            <TextView
+                                android:id="@+id/heroTime"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textAppearance="@style/TextAppearance.App.Body.Bold"
+                                android:textSize="28sp"
+                                tools:text="8 soat 24 daqiqa" />
+
+                            <!-- O'tgan haftaga nisbatan: yashil - kamaygan, qizil - oshgan -->
+                            <TextView
+                                android:id="@+id/deltaBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"
+                                android:textAppearance="@style/TextAppearance.App.Subtitle"
+                                android:textStyle="bold"
+                                android:visibility="gone"
+                                tools:text="↓ 12%"
+                                tools:visibility="visible" />
+
+                        </LinearLayout>
+
+                        <!-- HAFTA: kategoriya bo'yicha ustunlar va o'rtacha chiziq -->
+                        <com.example.myapplication.BarChartView
                             android:id="@+id/weekChart"
                             android:layout_width="match_parent"
                             android:layout_height="180dp"
                             android:layout_marginTop="12dp" />
 
+                        <!-- KUN: 7 kunlik mini diagramma va 24 soatlik diagramma -->
+                        <com.example.myapplication.BarChartView
+                            android:id="@+id/miniChart"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp"
+                            android:layout_marginTop="12dp"
+                            android:visibility="gone" />
+
+                        <com.example.myapplication.BarChartView
+                            android:id="@+id/hourChart"
+                            android:layout_width="match_parent"
+                            android:layout_height="140dp"
+                            android:layout_marginTop="16dp"
+                            android:visibility="gone" />
+
+                        <com.google.android.material.divider.MaterialDivider
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginVertical="12dp" />
+
+                        <!-- Kategoriyalar: rangli nuqta, nom, vaqt (kodda to'ldiriladi) -->
+                        <LinearLayout
+                            android:id="@+id/legend"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+
+                        <LinearLayout
+                            android:id="@+id/totalRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/total_screen_time"
+                                android:textAppearance="@style/TextAppearance.App.Body.Bold" />
+
+                            <TextView
+                                android:id="@+id/totalTime"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.App.Body.Bold"
+                                tools:text="58 soat 48 daqiqa" />
+
+                        </LinearLayout>
+
                         <TextView
+                            android:id="@+id/updatedText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/chart_hint"
-                            android:textAppearance="?attr/textAppearanceBodySmall"
-                            android:textColor="?attr/colorOnSurfaceVariant" />
+                            android:layout_marginTop="8dp"
+                            android:textAppearance="@style/TextAppearance.App.Subtitle"
+                            tools:text="Yangilangan: 23:47" />
 
                     </LinearLayout>
 
                 </com.google.android.material.card.MaterialCardView>
 
-                <TextView
+                <!-- 5-6. Tablar va ro'yxat -->
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingHorizontal="4dp"
-                    android:paddingTop="20dp"
-                    android:paddingBottom="4dp"
-                    android:text="@string/top_apps"
-                    android:textAppearance="?attr/textAppearanceTitleSmall"
-                    android:textColor="?attr/colorOnSurfaceVariant" />
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="@color/brand_card"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="2dp"
+                    app:strokeWidth="0dp">
 
-                <TextView
-                    android:id="@+id/statsEmpty"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingHorizontal="4dp"
-                    android:paddingVertical="12dp"
-                    android:text="@string/no_usage_day"
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:visibility="gone" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
 
-                <!-- 20 ta atrofidagi qator: sahifa bilan birga aylanadi -->
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/statsList"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false"
-                    tools:itemCount="4"
-                    tools:listitem="@layout/item_stat_app" />
+                        <com.google.android.material.tabs.TabLayout
+                            android:id="@+id/listTabs"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            app:tabGravity="fill"
+                            app:tabMode="fixed">
+
+                            <com.google.android.material.tabs.TabItem
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tab_most_used" />
+
+                            <com.google.android.material.tabs.TabItem
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tab_categories" />
+
+                        </com.google.android.material.tabs.TabLayout>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/statsList"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            android:paddingVertical="8dp"
+                            tools:itemCount="4"
+                            tools:listitem="@layout/item_stat_app" />
+
+                        <TextView
+                            android:id="@+id/statsEmpty"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="24dp"
+                            android:gravity="center"
+                            android:text="@string/no_usage_period"
+                            android:textAppearance="@style/TextAppearance.App.Subtitle"
+                            android:visibility="gone" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
 
         </androidx.core.widget.NestedScrollView>
+
+        <ProgressBar
+            android:id="@+id/statsProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
 
     </FrameLayout>
 
